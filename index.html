@@ -710,8 +710,8 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      width: 190px;
-      margin-left: -22px;
+      width: 196px;
+      margin-left: -20px;
       position: relative;
     }
     .strategy-circle-col:first-child {
@@ -726,26 +726,29 @@
     }
 
     .strategy-circle-disc {
-      width: 184px;
-      height: 184px;
+      width: 176px;
+      height: 176px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #38bdf8 100%);
-      border: 6px solid #60a5fa;
+      background: #ffffff;
+      border: 4.5px solid #0091ff;
+      outline: 4px solid #ffffff;
       box-sizing: border-box;
       position: relative;
       cursor: pointer;
-      transition: transform .2s ease;
+      transition: transform .2s ease, background .2s ease;
       box-shadow: none !important;
     }
     .strategy-circle-disc:hover {
-      transform: scale(1.03);
+      transform: translateY(-2px);
+      background: #f0f7ff;
+      border-color: #0077e6;
     }
     .strategy-circle-kw {
-      color: #ffffff;
-      font-size: 20px;
+      color: #0080ff;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -769,7 +772,7 @@
     .strategy-circle-h {
       font-size: 15px;
       font-weight: 700;
-      color: #2563eb;
+      color: #0080ff;
       line-height: 1.35;
       letter-spacing: -0.02em;
       outline: none !important;
