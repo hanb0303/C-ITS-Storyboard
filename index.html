@@ -568,12 +568,15 @@
       min-height: 480px;
       display: flex;
       flex-direction: column;
-      padding: 40px 54px;
+      padding: 34px 48px;
       box-sizing: border-box;
       border: 1px solid #e5e8eb;
       border-radius: 20px;
       box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-      overflow: hidden;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
     }
     body[data-view="presentation"] .slide-header-block {
       display: flex;
@@ -798,11 +801,12 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      height: 36px;
+      min-height: 36px;
+      height: auto;
       flex-shrink: 0;
       box-sizing: border-box;
       padding: 0 4px;
-      transform: translateY(-7px);
+      transform: translateY(-4px);
     }
     body[data-view="storyboard"] .slide-external-top-bar {
       display: none !important;
@@ -810,9 +814,12 @@
     .slide-external-tools {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
       transition: opacity .15s ease;
     }
+    .slide-revise-btn,
     .slide-split-btn,
     .slide-merge-btn,
     .slide-copy-btn,
@@ -829,6 +836,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all .15s ease;
       box-shadow: none !important;
     }
@@ -854,6 +863,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: none !important;
       transition: background-color .15s ease, border-color .15s ease;
     }
@@ -871,6 +882,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
       user-select: none;
     }
     .slide-narration-plain strong {
@@ -893,24 +906,26 @@
     body[data-view="presentation"] .flow-showcase {
       flex: 1;
       min-height: 0;
-      margin-top: 14px;
+      margin-top: 10px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 14px;
       align-items: stretch;
     }
     body[data-view="presentation"] .showcase-card {
-      padding: 26px 22px;
+      padding: 20px 18px;
       border-radius: 16px;
+      min-height: 0;
+      overflow-y: auto;
     }
     body[data-view="presentation"] .showcase-num {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       outline: none !important;
       cursor: text;
     }
     body[data-view="presentation"] .showcase-title {
-      font-size: 26px;
-      margin-bottom: 10px;
+      font-size: 23px;
+      margin-bottom: 8px;
       outline: none !important;
       cursor: text;
       border-radius: 6px;
@@ -924,7 +939,8 @@
       background: rgba(37, 99, 235, 0.06);
     }
     body[data-view="presentation"] .showcase-lead {
-      font-size: 16px;
+      font-size: 14.5px;
+      line-height: 1.5;
       font-weight: 500;
       color: #333d4b;
       outline: none !important;
@@ -939,9 +955,13 @@
       outline: none !important;
       background: rgba(37, 99, 235, 0.06);
     }
+    body[data-view="presentation"] .showcase-cases {
+      margin-top: 12px;
+      gap: 7px;
+    }
     body[data-view="presentation"] .showcase-pill {
-      padding: 10px 14px;
-      font-size: 14px;
+      padding: 7px 11px;
+      font-size: 13px;
       outline: none !important;
       cursor: text;
       transition: all .15s ease;
@@ -1622,10 +1642,14 @@
     .empty-state { padding: 60px; text-align: center; color: var(--text-muted); background: white; border: 1px dashed var(--border-default); border-radius: var(--radius-lg); }
     .hidden-input { display: none; }
     .toast {
-      position: fixed; left: 50%; bottom: 28px; z-index: 100; transform: translate(-50%, 20px);
-      padding: 12px 20px; border-radius: 10px; color: white; background: var(--text-main);
+      position: fixed; left: 50%; top: 20px; bottom: auto; z-index: 1200; transform: translate(-50%, -16px);
+      padding: 11px 20px; border-radius: 10px; color: white; background: var(--text-main);
       font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: .2s ease;
       box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -2654,16 +2678,199 @@
     }
 
 
+    /* Mobile Topbar & Drawer Backdrop */
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-topbar-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      z-index: 890;
+    }
+    body.sidebar-open .sidebar-backdrop {
+      display: block;
+    }
+
+    /* Viewer (Read-only) Mode */
+    .viewer-mode-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    body[data-mode="view"] .viewer-mode-pill {
+      display: inline-flex;
+    }
+    body[data-mode="view"] [contenteditable] {
+      pointer-events: none !important;
+      cursor: default !important;
+    }
+    body[data-mode="view"] .sidebar-action-box,
+    body[data-mode="view"] .sidebar-sub-del-btn,
+    body[data-mode="view"] #addSceneBtn,
+    body[data-mode="view"] #sfAddFrameBtn,
+    body[data-mode="view"] #sfDeleteFrameBtn,
+    body[data-mode="view"] .scene-actions,
+    body[data-mode="view"] .image-tools,
+    body[data-mode="view"] .sf-image-tools,
+    body[data-mode="view"] .sf-slide-del-btn,
+    body[data-mode="view"] .sf-card-del-btn,
+    body[data-mode="view"] .slide-external-tools,
+    body[data-mode="view"] .slide1-template-tools {
+      display: none !important;
+    }
+
+    @media (max-width: 1200px) and (min-width: 901px) {
+      body[data-view="presentation"] .flow-showcase {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      body[data-view="presentation"] .slide-canvas {
+        height: auto;
+        max-height: none;
+      }
+    }
     @media (max-width: 1050px) {
       .app { padding: 24px 18px 60px; }
-      .page-header { align-items: flex-start; flex-direction: column; }
-      .actions { justify-content: flex-start; }
+      .page-header { align-items: flex-start; flex-direction: column; position: relative; z-index: 10; }
+      .actions { justify-content: flex-start; flex-wrap: wrap; }
       .column-head, .scene { grid-template-columns: 48px 380px 300px 300px; }
+    }
+    @media (max-width: 900px) {
+      .app-layout {
+        flex-direction: column;
+      }
+      .mobile-topbar {
+        display: flex;
+      }
+      .app-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 900;
+        transform: translateX(-100%);
+        transition: transform .22s ease;
+        box-shadow: 4px 0 24px rgba(15, 23, 42, 0.14) !important;
+      }
+      body.sidebar-open .app-sidebar {
+        transform: translateX(0);
+      }
+      .app-main {
+        width: 100%;
+        min-width: 0;
+      }
+      .app {
+        padding: 16px 14px 48px;
+      }
+      .page-header {
+        position: relative;
+        z-index: 10;
+        height: auto;
+        flex-shrink: 0;
+        margin-bottom: 14px;
+      }
+      body[data-view="presentation"] .slide-canvas {
+        height: auto;
+        max-height: none;
+        min-height: 0;
+        padding: 22px 16px;
+        border-radius: 14px;
+      }
+      body[data-view="presentation"] .slide-title {
+        font-size: 22px;
+      }
+      body[data-view="presentation"] .flow-showcase {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      body[data-view="presentation"] .script-grid-view {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .strategy-showcase {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .strategy-left-pane {
+        flex: none;
+        width: 100%;
+      }
+      .strategy-headline {
+        font-size: 24px;
+      }
+      .strategy-circles-row {
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .strategy-circle-col {
+        margin-left: 0 !important;
+        width: 150px;
+      }
+      .strategy-circle-disc {
+        width: 140px;
+        height: 140px;
+      }
+      .board-shell {
+        overflow-x: auto;
+        position: relative;
+        z-index: 1;
+      }
+      body[data-sf-mode="slide"] .sf-slide-view {
+        position: relative;
+        z-index: 1;
+        height: auto;
+        display: block;
+      }
+      .sf-viewer-card {
+        max-height: none;
+      }
     }
     @media (max-width: 680px) {
       .page-title { font-size: 20px; }
       .page-header { align-items: flex-start; flex-direction: column; gap: 12px; }
-      .app { padding-left: 14px; padding-right: 14px; }
+      .app { padding-left: 12px; padding-right: 12px; }
     }
     @media print {
       body { background: white; }
@@ -3301,7 +3508,7 @@
       </div>
     </header>
 
-    <main class="dashboard-main">
+    <div class="dashboard-main" role="region" aria-label="내 프로젝트 목록">
       <div class="dashboard-container">
         <div class="dashboard-section-header">
           <div class="dashboard-section-title-wrap">
@@ -3314,7 +3521,7 @@
           <!-- Rendered dynamically -->
         </div>
       </div>
-    </main>
+    </div>
   </div>
 
   <!-- New Project Modal -->
@@ -3354,6 +3561,13 @@
   </div>
 
   <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <header class="mobile-topbar">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="mobile-topbar-title" id="mobileTopbarTitle">스토리보드 스튜디오</span>
+    </header>
     <!-- LEFT SIDEBAR (TDS Style) -->
     <aside class="app-sidebar" id="appSidebar">
       
@@ -3369,6 +3583,7 @@
       </div>
 
       <div class="sidebar-header">
+        <div class="viewer-mode-pill" id="viewerModePill">읽기 전용 보기</div>
         <h2 class="sidebar-brand-title" id="sidebarBrandTitle">C-ITS 기획</h2>
         <div class="sync-status-badge" id="syncStatusBadge" title="클라우드 실시간 동기화 상태">
           <span class="sync-dot"></span>
@@ -3464,7 +3679,6 @@
           <div class="slide-narration-plain" id="externalNarrationStats">
             <span>나레이션</span> <strong id="externalNarrationCount">0자 · 약 0초</strong>
           </div>
-          <button type="button" class="btn slide-revise-btn" id="externalReviseBtn">시나리오 수정</button>
           <button type="button" class="btn slide-split-btn" id="externalSplitBtn" title="1단에 모인 글을 좌우 2단으로 균등하게 배분합니다">2단 분할</button>
           <button type="button" class="btn slide-merge-btn" id="externalMergeBtn" title="2단의 글을 1단으로 합칩니다">1단 합치기</button>
           <button type="button" class="btn slide-copy-btn" id="externalCopyBtn" title="현재 슬라이드의 시나리오 전체를 본문 서체(왼쪽 정렬)로 복사합니다">시나리오 복사</button>
@@ -3828,6 +4042,16 @@
     const filePicker = document.querySelector('#filePicker');
     const title = document.querySelector('#projectTitle');
     const sidebarBrandTitle = document.querySelector('#sidebarBrandTitle');
+    const mobileTopbarTitle = document.querySelector('#mobileTopbarTitle');
+    const isViewerMode = new URLSearchParams(window.location.search).get('mode') === 'view';
+
+    function applyViewerModeLock() {
+      if (!isViewerMode) return;
+      document.body.setAttribute('data-mode', 'view');
+      document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+        el.setAttribute('contenteditable', 'false');
+      });
+    }
 
     function syncProjectTitleUI(newTitle) {
       const clean = (newTitle || '').trim();
@@ -3836,6 +4060,9 @@
       if (sidebarBrandTitle) {
         sidebarBrandTitle.innerText = clean;
         sidebarBrandTitle.title = clean;
+      }
+      if (mobileTopbarTitle) {
+        mobileTopbarTitle.innerText = clean;
       }
       if (document.body.getAttribute('data-view') !== 'dashboard') {
         document.title = `${clean} - 스토리보드 스튜디오`;
@@ -4919,10 +5146,12 @@
     let activeDropdownMenu = null;
     let targetRenameProjectId = null;
 
-    function getProjectShareUrl(projectId) {
+    function getProjectShareUrl(projectId, readOnly = true) {
       const pid = projectId || currentProjectId || DEFAULT_PROJECT_ID;
       const base = window.location.origin + window.location.pathname;
-      return `${base}?project=${encodeURIComponent(pid)}`;
+      return readOnly
+        ? `${base}?project=${encodeURIComponent(pid)}&mode=view`
+        : `${base}?project=${encodeURIComponent(pid)}`;
     }
 
     function updateProjectUrl(projectId) {
@@ -5068,15 +5297,85 @@
 
       enforceSlideHeaders();
       ensureEditableAttributes();
+      applyViewerModeLock();
       scheduleSave();
     }
     window.switchSlide1Template = switchSlide1Template;
+
+    let customSyncUnsubscribes = [];
+    function clearCustomProjectSync() {
+      customSyncUnsubscribes.forEach(unsub => {
+        try { if (typeof unsub === 'function') unsub(); } catch (e) {}
+      });
+      customSyncUnsubscribes = [];
+    }
+
+    function initCustomProjectSync(projectId) {
+      clearCustomProjectSync();
+      if (!db || !projectId || projectId === DEFAULT_PROJECT_ID) return;
+
+      const projRef = db.collection('projects_data').doc(projectId);
+      const unsubMeta = projRef.onSnapshot((doc) => {
+        if (currentProjectId !== projectId || !doc.exists) return;
+        if (doc.metadata.hasPendingWrites || isSavingToFirestore) return;
+        const pdata = doc.data();
+        if (!pdata) return;
+        const meta = pdata.meta || { title: pdata.title, slides: pdata.slides, revisionNums: pdata.revisionNums };
+        isApplyingRemoteUpdate = true;
+        try {
+          applyRemoteMeta(meta);
+          applyViewerModeLock();
+        } finally {
+          isApplyingRemoteUpdate = false;
+        }
+      }, (err) => console.warn('Custom meta sync warn:', err));
+      customSyncUnsubscribes.push(unsubMeta);
+
+      const unsubScenes = projRef.collection('scenes').orderBy('order').onSnapshot((snap) => {
+        if (currentProjectId !== projectId || snap.empty) return;
+        if (snap.metadata.hasPendingWrites || isSavingToFirestore) return;
+        const scenes = snap.docs.map(d => d.data());
+        isApplyingRemoteUpdate = true;
+        try {
+          applyRemoteScenes(scenes);
+          applyViewerModeLock();
+        } finally {
+          isApplyingRemoteUpdate = false;
+        }
+      }, (err) => console.warn('Custom scenes sync warn:', err));
+      customSyncUnsubscribes.push(unsubScenes);
+
+      const unsubSf = projRef.collection('styleframes').orderBy('order').onSnapshot((snap) => {
+        if (currentProjectId !== projectId || snap.empty) return;
+        if (snap.metadata.hasPendingWrites || isSavingStyleframes) return;
+        const active = document.activeElement;
+        if (active && (active.id === 'sfTitleInput' || active.id === 'sfDescInput' || active.closest?.('.sf-card-item'))) return;
+        isApplyingRemoteStyleframes = true;
+        try {
+          const remoteFrames = snap.docs.map(d => d.data());
+          if (remoteFrames.length > 0) {
+            styleframes = remoteFrames.map((rf, idx) => ({
+              id: rf.id || `sf_${idx + 1}`,
+              title: rf.title || '',
+              desc: rf.desc || '',
+              image: rf.image || ''
+            }));
+            renderStyleframeCurrent();
+            renderCardsView();
+            applyViewerModeLock();
+          }
+        } finally {
+          isApplyingRemoteStyleframes = false;
+        }
+      }, (err) => console.warn('Custom styleframes sync warn:', err));
+      customSyncUnsubscribes.push(unsubSf);
+    }
 
     window.showDashboard = showDashboard;
     async function showDashboard() {
       // Save current custom project state before leaving
       try {
-        if (currentProjectId && currentProjectId !== DEFAULT_PROJECT_ID) {
+        if (!isViewerMode && currentProjectId && currentProjectId !== DEFAULT_PROJECT_ID) {
           saveImmediately();
           saveStyleframesImmediately();
         }
@@ -5084,6 +5383,7 @@
         console.warn('Pre-dashboard save warn:', e);
       }
 
+      clearCustomProjectSync();
       currentProjectId = null;
       updateProjectUrl(null);
       document.body.setAttribute('data-view', 'dashboard');
@@ -5108,6 +5408,13 @@
       // Update document & sidebar title with project title
       if (title && title.innerText) {
         syncProjectTitleUI(title.innerText);
+      }
+
+      applyViewerModeLock();
+      if (currentProjectId !== DEFAULT_PROJECT_ID) {
+        initCustomProjectSync(currentProjectId);
+      } else {
+        clearCustomProjectSync();
       }
     }
 
@@ -5684,10 +5991,11 @@
         showDashboard();
       });
 
-      // 2. Sidebar Share Button (deep link to presentation view)
+      // 2. Sidebar Share Button (deep link to read-only presentation view)
       const sidebarShareBtn = document.querySelector('#sidebarShareBtn');
       sidebarShareBtn?.addEventListener('click', async () => {
-        const shareUrl = getProjectShareUrl(currentProjectId);
+        if (!isViewerMode) saveImmediately();
+        const shareUrl = getProjectShareUrl(currentProjectId, true);
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(shareUrl);
@@ -5699,9 +6007,24 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
           }
-          toast('🔗 프레젠테이션 공유 링크가 복사되었습니다!');
+          toast('🔗 읽기 전용 공유 링크가 복사되었습니다! (편집용은 주소창 링크 사용)');
         } catch(e) {
           prompt('아래 공유 링크를 복사하세요:', shareUrl);
+        }
+      });
+
+      // Mobile Drawer Toggle
+      const mobileMenuBtn = document.querySelector('#mobileMenuBtn');
+      const sidebarBackdrop = document.querySelector('#sidebarBackdrop');
+      mobileMenuBtn?.addEventListener('click', () => {
+        document.body.classList.toggle('sidebar-open');
+      });
+      sidebarBackdrop?.addEventListener('click', () => {
+        document.body.classList.remove('sidebar-open');
+      });
+      document.querySelector('#appSidebar')?.addEventListener('click', (e) => {
+        if (window.innerWidth <= 900 && e.target.closest('.sidebar-nav-item, .sidebar-sub-item, .sidebar-workspace-btn')) {
+          document.body.classList.remove('sidebar-open');
         }
       });
 
@@ -5956,7 +6279,7 @@
     }
 
     function scheduleSave() {
-      if (isApplyingRemoteUpdate) return;
+      if (isApplyingRemoteUpdate || isViewerMode) return;
       setSyncStatus('saving', '저장 대기 중');
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
@@ -5965,7 +6288,7 @@
     }
 
     function saveImmediately() {
-      if (isApplyingRemoteUpdate) return;
+      if (isApplyingRemoteUpdate || isViewerMode) return;
       clearTimeout(saveTimer);
       saveTimer = null;
       setSyncStatus('saving', '저장 중');
@@ -7460,25 +7783,6 @@
     });
     document.querySelector('#sidebarStoryboardItem')?.addEventListener('click', showStoryboard);
     document.querySelector('#sidebarStyleframeItem')?.addEventListener('click', () => showStyleframes());
-    document.querySelector('#sidebarShareBtn')?.addEventListener('click', async () => {
-      saveImmediately();
-      const shareUrl = window.location.href;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareUrl);
-        } else {
-          const tempInput = document.createElement('input');
-          tempInput.value = shareUrl;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-        }
-        toast('공유 링크가 클립보드에 복사되었습니다.');
-      } catch (err) {
-        toast('링크 복사에 실패했습니다.');
-      }
-    });
 
         // ========================================================
     // INDEXEDDB STORAGE HELPER (대용량 이미지 & 데이터 영구 보관)
@@ -7727,7 +8031,7 @@
     }
 
     function scheduleSaveStyleframes() {
-      if (isApplyingRemoteStyleframes) return;
+      if (isApplyingRemoteStyleframes || isViewerMode) return;
       setSyncStatus('saving', '저장 중');
       clearTimeout(sfSaveTimer);
       sfSaveTimer = setTimeout(() => {
@@ -7736,7 +8040,7 @@
     }
 
     function saveStyleframesImmediately() {
-      if (isApplyingRemoteStyleframes) return;
+      if (isApplyingRemoteStyleframes || isViewerMode) return;
       setSyncStatus('saving', '저장 중');
       clearTimeout(sfSaveTimer);
       saveStyleframesLocally();
