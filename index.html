@@ -4815,7 +4815,7 @@
       }
 
       let scriptContent = '';
-      if (revNum === 1) {
+      if (revNum === 1 && currentProjectId === DEFAULT_PROJECT_ID) {
         scriptContent = `
           <div class="script-grid-view">
             <!-- Left Column -->
@@ -4861,6 +4861,23 @@
         `;
       } else if (sourceGrid) {
         scriptContent = sourceGrid.outerHTML;
+      } else {
+        scriptContent = `
+          <div class="script-grid-view">
+            <div class="script-column">
+              <div class="script-unit">
+                <div class="script-title-label">01. 오프닝</div>
+                <p class="script-body-text">이곳에 수정 시나리오를 입력하세요.</p>
+              </div>
+            </div>
+            <div class="script-column">
+              <div class="script-unit">
+                <div class="script-title-label">02. 엔딩</div>
+                <p class="script-body-text">이곳에 수정 시나리오를 입력하세요.</p>
+              </div>
+            </div>
+          </div>
+        `;
       }
 
       const slidesGrid = document.querySelector('.slides-grid');
@@ -5395,6 +5412,8 @@
 
     async function openProject(projectId, initialViewMode = 'presentation') {
       currentProjectId = projectId || DEFAULT_PROJECT_ID;
+      currentSlide = 0;
+      currentStyleframe = 0;
       updateProjectUrl(currentProjectId);
 
       await loadProjectData(currentProjectId);
@@ -5599,10 +5618,12 @@
           }
         } else {
           // 2. Custom created project
+          let hasLoadedCustomData = false;
           const localKey = `cits_proj_${projectId}`;
           try {
             const localData = JSON.parse(localStorage.getItem(localKey));
             if (localData) {
+              hasLoadedCustomData = true;
               loadData({
                 title: localData.title || localData.meta?.title,
                 slideTemplateVersion: localData.slideTemplateVersion || localData.meta?.slideTemplateVersion || SLIDE_TEMPLATE_VERSION,
@@ -5624,6 +5645,7 @@
             const projDoc = await db.collection('projects_data').doc(projectId).get();
             let pdata = null;
             if (projDoc.exists) {
+              hasLoadedCustomData = true;
               pdata = projDoc.data();
               const resolvedMeta = pdata.meta
                 ? { ...pdata.meta, title: pdata.title || pdata.meta.title }
@@ -5634,6 +5656,7 @@
             // Load scenes from subcollection
             const scenesSnap = await db.collection('projects_data').doc(projectId).collection('scenes').orderBy('order').get();
             if (!scenesSnap.empty) {
+              hasLoadedCustomData = true;
               applyRemoteScenes(scenesSnap.docs.map(d => d.data()));
             } else if (pdata && pdata.scenes) {
               applyRemoteScenes(pdata.scenes);
@@ -5642,6 +5665,7 @@
             // Load styleframes from subcollection
             const sfSnap = await db.collection('projects_data').doc(projectId).collection('styleframes').orderBy('order').get();
             if (!sfSnap.empty) {
+              hasLoadedCustomData = true;
               styleframes = sfSnap.docs.map(d => d.data());
               renderStyleframeCurrent();
               renderCardsView();
@@ -5650,6 +5674,14 @@
               renderStyleframeCurrent();
               renderCardsView();
             }
+          }
+
+          if (!hasLoadedCustomData) {
+            const blankFallback = getBlankProjectData('새 스토리보드 프로젝트');
+            loadData(blankFallback);
+            styleframes = blankFallback.styleframes;
+            renderStyleframeCurrent();
+            renderCardsView();
           }
         }
         enforceSlideHeaders();
@@ -5839,6 +5871,8 @@
       }
 
       // 4. Load the blank project into memory and DOM
+      currentSlide = 0;
+      currentStyleframe = 0;
       loadData(blank);
       styleframes = blank.styleframes;
       renderStyleframeCurrent();
@@ -5848,6 +5882,7 @@
       syncProjectTitleUI(titleClean);
       document.body.setAttribute('data-view', 'presentation');
       showPresentation(0);
+      initCustomProjectSync(newId);
       toast(`🎉 새 프로젝트 '${titleClean}'이 생성되었습니다!`);
 
       // 6. Sync to Cloud in background (failsafe)
@@ -6355,7 +6390,7 @@
         if (saved !== undefined && saved !== null) {
           let cleanedSaved = saved ? saved.replace(/\uFFFD+/g, '').replace(/시물/g, '시설물') : '';
           slide.innerHTML = cleanedSaved;
-        } else if (defaultSlideContent[index]) {
+        } else if (currentProjectId === DEFAULT_PROJECT_ID && defaultSlideContent[index]) {
           slide.innerHTML = defaultSlideContent[index];
         }
         slide.querySelectorAll('.script-unit.ending').forEach(el => el.classList.remove('ending'));
@@ -8767,74 +8802,76 @@
       }
     });
 
-    // Initial load for Styleframes: IndexedDB -> LocalStorage -> Default
-    (async function initStyleframesData() {
-      // Fallback and recover default images in cached styleframes if missing
-      try {
-        const rawSf = localStorage.getItem(SF_STORAGE_KEY);
-        if (rawSf) {
-          const parsed = JSON.parse(rawSf);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            parsed.forEach((sf, idx) => {
+    // Multi-Project Deep Link Routing
+    const urlParams = new URLSearchParams(window.location.search);
+    const projectParam = urlParams.get('project');
+    const isDefaultProjectBoot = !projectParam || projectParam === DEFAULT_PROJECT_ID;
+
+    // Initial load for Styleframes & Local C-ITS fallback ONLY when booting default C-ITS project
+    if (isDefaultProjectBoot) {
+      (async function initStyleframesData() {
+        try {
+          const rawSf = localStorage.getItem(SF_STORAGE_KEY);
+          if (rawSf) {
+            const parsed = JSON.parse(rawSf);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              parsed.forEach((sf, idx) => {
+                const defImg = DEFAULT_SF_IMAGES[sf.id] || DEFAULT_STYLEFRAMES[idx]?.image || '';
+                if (!sf.image && defImg) sf.image = defImg;
+              });
+              localStorage.setItem(SF_STORAGE_KEY, JSON.stringify(parsed));
+            }
+          }
+        } catch (errClean) {}
+
+        try {
+          const idbData = await idbGet('styleframes_current');
+          if (idbData && Array.isArray(idbData) && idbData.length > 0) {
+            idbData.forEach((sf, idx) => {
               const defImg = DEFAULT_SF_IMAGES[sf.id] || DEFAULT_STYLEFRAMES[idx]?.image || '';
               if (!sf.image && defImg) sf.image = defImg;
             });
-            localStorage.setItem(SF_STORAGE_KEY, JSON.stringify(parsed));
+            styleframes = idbData;
+            renderStyleframeCurrent();
+            renderCardsView();
+            return;
           }
+        } catch (e) {}
+
+        try {
+          const savedSf = JSON.parse(localStorage.getItem(SF_STORAGE_KEY));
+          if (savedSf && Array.isArray(savedSf) && savedSf.length > 0) {
+            savedSf.forEach((sf, idx) => {
+              const defImg = DEFAULT_SF_IMAGES[sf.id] || DEFAULT_STYLEFRAMES[idx]?.image || '';
+              if (!sf.image && defImg) sf.image = defImg;
+            });
+            styleframes = savedSf;
+            renderStyleframeCurrent();
+            renderCardsView();
+          }
+        } catch (e) {
+          console.warn('Styleframes local load error:', e);
         }
-      } catch (errClean) {}
+      })();
 
       try {
-        const idbData = await idbGet('styleframes_current');
-        if (idbData && Array.isArray(idbData) && idbData.length > 0) {
-          idbData.forEach((sf, idx) => {
-            const defImg = DEFAULT_SF_IMAGES[sf.id] || DEFAULT_STYLEFRAMES[idx]?.image || '';
-            if (!sf.image && defImg) sf.image = defImg;
-          });
-          styleframes = idbData;
-          renderStyleframeCurrent();
-          renderCardsView();
-          return;
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.title && !saved.title.includes('C-ITS')) {
+          localStorage.removeItem(STORAGE_KEY);
+          loadData({ scenes: initialScenes });
+        } else {
+          loadData(saved?.scenes ? saved : { scenes: initialScenes });
         }
-      } catch (e) {}
-
-      try {
-        const savedSf = JSON.parse(localStorage.getItem(SF_STORAGE_KEY));
-        if (savedSf && Array.isArray(savedSf) && savedSf.length > 0) {
-          savedSf.forEach((sf, idx) => {
-            const defImg = DEFAULT_SF_IMAGES[sf.id] || DEFAULT_STYLEFRAMES[idx]?.image || '';
-            if (!sf.image && defImg) sf.image = defImg;
-          });
-          styleframes = savedSf;
-          renderStyleframeCurrent();
-          renderCardsView();
-        }
-      } catch (e) {
-        console.warn('Styleframes local load error:', e);
-      }
-    })();
+      } catch { loadData({ scenes: initialScenes }); }
+      enforceSlideHeaders();
+    }
 
     // Unified with primary beforeunload listener in saveImmediately()
     const initialSfMode = localStorage.getItem('cits_sf_mode') || 'slide';
     setStyleframeLayoutMode(initialSfMode);
 
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && saved.title && !saved.title.includes('C-ITS')) {
-        localStorage.removeItem(STORAGE_KEY);
-        loadData({ scenes: initialScenes });
-      } else {
-        loadData(saved?.scenes ? saved : { scenes: initialScenes });
-      }
-    } catch { loadData({ scenes: initialScenes }); }
-    enforceSlideHeaders();
-
     // Initialize Studio UI listeners
     initStudioEventListeners();
-
-    // Multi-Project Deep Link Routing
-    const urlParams = new URLSearchParams(window.location.search);
-    const projectParam = urlParams.get('project');
 
     if (projectParam) {
       // Direct deep link: open directly in Presentation View as requested!
