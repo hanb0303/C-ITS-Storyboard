@@ -2760,6 +2760,85 @@
     body[data-mode="view"] .slide1-template-tools {
       display: none !important;
     }
+    body[data-mode="view"] .sidebar-workspace-header {
+      display: none !important;
+    }
+
+    /* Share Scope Visibility */
+    body[data-share-scope="storyboard"] #sidebarSlideList,
+    body[data-share-scope="storyboard"] .sidebar-divider,
+    body[data-share-scope="storyboard"] .sidebar-action-box,
+    body[data-share-scope="storyboard"] #sidebarStyleframeItem {
+      display: none !important;
+    }
+    body[data-share-scope="styleframes"] #sidebarSlideList,
+    body[data-share-scope="styleframes"] .sidebar-divider,
+    body[data-share-scope="styleframes"] .sidebar-action-box,
+    body[data-share-scope="styleframes"] #sidebarStoryboardItem {
+      display: none !important;
+    }
+    body[data-share-scope="sb_sf"] #sidebarSlideList,
+    body[data-share-scope="sb_sf"] .sidebar-divider,
+    body[data-share-scope="sb_sf"] .sidebar-action-box {
+      display: none !important;
+    }
+
+    /* Share Options Modal */
+    .share-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .share-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      text-align: left;
+      cursor: pointer;
+      transition: all .15s ease;
+      font-family: inherit;
+    }
+    .share-option-btn:hover {
+      border-color: #3182f6;
+      background: #f8faff;
+    }
+    .share-option-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .share-option-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .share-option-desc {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .share-option-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #3182f6;
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .share-modal-hint {
+      margin: 14px 0 0;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
 
     @media (max-width: 1200px) and (min-width: 901px) {
       body[data-view="presentation"] .flow-showcase {
@@ -3560,6 +3639,49 @@
     </div>
   </div>
 
+  <!-- Share Options Modal -->
+  <div class="studio-modal-overlay" id="shareOptionsModal" style="display: none;">
+    <div class="studio-modal-card" role="dialog" aria-modal="true" aria-labelledby="shareOptionsModalTitle">
+      <div class="studio-modal-header">
+        <h3 class="studio-modal-title" id="shareOptionsModalTitle">공유 범위 선택</h3>
+        <button type="button" class="studio-modal-close-btn" id="shareOptionsCloseBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="studio-modal-body">
+        <div class="share-options-list">
+          <button type="button" class="share-option-btn" data-share-scope="all">
+            <div class="share-option-text">
+              <span class="share-option-title">전체 공유</span>
+              <span class="share-option-desc">영상 전개 흐름 · 시나리오 · 스토리보드 · 스타일프레임 전체</span>
+            </div>
+            <span class="share-option-badge">링크 복사</span>
+          </button>
+          <button type="button" class="share-option-btn" data-share-scope="storyboard">
+            <div class="share-option-text">
+              <span class="share-option-title">스토리보드만 공유</span>
+              <span class="share-option-desc">스토리보드 화면만 바로 열람</span>
+            </div>
+            <span class="share-option-badge">링크 복사</span>
+          </button>
+          <button type="button" class="share-option-btn" data-share-scope="styleframes">
+            <div class="share-option-text">
+              <span class="share-option-title">스타일프레임만 공유</span>
+              <span class="share-option-desc">스타일프레임 시안만 바로 열람</span>
+            </div>
+            <span class="share-option-badge">링크 복사</span>
+          </button>
+          <button type="button" class="share-option-btn" data-share-scope="sb_sf">
+            <div class="share-option-text">
+              <span class="share-option-title">스토리보드 + 스타일프레임</span>
+              <span class="share-option-desc">스토리보드와 스타일프레임 2가지만 열람</span>
+            </div>
+            <span class="share-option-badge">링크 복사</span>
+          </button>
+        </div>
+        <p class="share-modal-hint">복사된 링크는 읽기 전용 모드로 열립니다.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="app-layout">
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
     <header class="mobile-topbar">
@@ -4044,6 +4166,15 @@
     const sidebarBrandTitle = document.querySelector('#sidebarBrandTitle');
     const mobileTopbarTitle = document.querySelector('#mobileTopbarTitle');
     const isViewerMode = new URLSearchParams(window.location.search).get('mode') === 'view';
+    const shareScopeParam = new URLSearchParams(window.location.search).get('scope') || 'all';
+
+    function applyShareScope() {
+      if (['storyboard', 'styleframes', 'sb_sf'].includes(shareScopeParam)) {
+        document.body.setAttribute('data-share-scope', shareScopeParam);
+      } else {
+        document.body.removeAttribute('data-share-scope');
+      }
+    }
 
     function applyViewerModeLock() {
       if (!isViewerMode) return;
@@ -5163,12 +5294,14 @@
     let activeDropdownMenu = null;
     let targetRenameProjectId = null;
 
-    function getProjectShareUrl(projectId, readOnly = true) {
+    function getProjectShareUrl(projectId, readOnly = true, scope = 'all') {
       const pid = projectId || currentProjectId || DEFAULT_PROJECT_ID;
       const base = window.location.origin + window.location.pathname;
-      return readOnly
-        ? `${base}?project=${encodeURIComponent(pid)}&mode=view`
-        : `${base}?project=${encodeURIComponent(pid)}`;
+      const params = new URLSearchParams();
+      params.set('project', pid);
+      if (readOnly) params.set('mode', 'view');
+      if (scope && scope !== 'all') params.set('scope', scope);
+      return `${base}?${params.toString()}`;
     }
 
     function updateProjectUrl(projectId) {
@@ -6056,11 +6189,33 @@
         showDashboard();
       });
 
-      // 2. Sidebar Share Button (deep link to read-only presentation view)
-      const sidebarShareBtn = document.querySelector('#sidebarShareBtn');
-      sidebarShareBtn?.addEventListener('click', async () => {
-        if (!isViewerMode) saveImmediately();
-        const shareUrl = getProjectShareUrl(currentProjectId, true);
+      // 2. Share Options Modal (4-way share scope)
+      let targetShareProjectId = null;
+      const shareModal = document.querySelector('#shareOptionsModal');
+      const shareCloseBtn = document.querySelector('#shareOptionsCloseBtn');
+
+      function openShareModal(projectId) {
+        targetShareProjectId = projectId || currentProjectId || DEFAULT_PROJECT_ID;
+        if (shareModal) shareModal.style.display = 'flex';
+      }
+
+      function closeShareModal() {
+        targetShareProjectId = null;
+        if (shareModal) shareModal.style.display = 'none';
+      }
+
+      shareCloseBtn?.addEventListener('click', closeShareModal);
+      shareModal?.addEventListener('click', e => {
+        if (e.target === shareModal) closeShareModal();
+      });
+      shareModal?.addEventListener('click', async e => {
+        const optBtn = e.target.closest('.share-option-btn');
+        if (!optBtn) return;
+        const scope = optBtn.dataset.shareScope || 'all';
+        const pid = targetShareProjectId || currentProjectId || DEFAULT_PROJECT_ID;
+        if (!isViewerMode && pid === currentProjectId) saveImmediately();
+        const shareUrl = getProjectShareUrl(pid, true, scope);
+        closeShareModal();
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(shareUrl);
@@ -6072,10 +6227,21 @@
             document.execCommand('copy');
             document.body.removeChild(ta);
           }
-          toast('🔗 읽기 전용 공유 링크가 복사되었습니다! (편집용은 주소창 링크 사용)');
-        } catch(e) {
+          const scopeLabels = {
+            all: '전체 공유',
+            storyboard: '스토리보드만 공유',
+            styleframes: '스타일프레임만 공유',
+            sb_sf: '스토리보드 + 스타일프레임 공유'
+          };
+          toast(`🔗 [${scopeLabels[scope] || '전체 공유'}] 읽기 전용 링크가 복사되었습니다!`);
+        } catch(err) {
           prompt('아래 공유 링크를 복사하세요:', shareUrl);
         }
+      });
+
+      const sidebarShareBtn = document.querySelector('#sidebarShareBtn');
+      sidebarShareBtn?.addEventListener('click', () => {
+        openShareModal(currentProjectId);
       });
 
       // Mobile Drawer Toggle
@@ -6252,22 +6418,7 @@
           }
 
           if (action === 'share') {
-            const url = getProjectShareUrl(projId);
-            try {
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(url);
-              } else {
-                const ta = document.createElement('textarea');
-                ta.value = url;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-              }
-              toast('🔗 공유 링크가 복사되었습니다!');
-            } catch(e) {
-              prompt('공유 링크:', url);
-            }
+            openShareModal(projId);
           } else if (action === 'duplicate') {
             await duplicateProject(projId);
           } else if (action === 'rename') {
@@ -8877,9 +9028,15 @@
     // Initialize Studio UI listeners
     initStudioEventListeners();
 
+    applyShareScope();
     if (projectParam) {
-      // Direct deep link: open directly in Presentation View as requested!
-      openProject(projectParam, 'presentation');
+      let initialView = 'presentation';
+      if (shareScopeParam === 'storyboard' || shareScopeParam === 'sb_sf') {
+        initialView = 'storyboard';
+      } else if (shareScopeParam === 'styleframes') {
+        initialView = 'styleframes';
+      }
+      openProject(projectParam, initialView);
     } else {
       // Bare URL: open Storyboard Studio Dashboard
       showDashboard();
