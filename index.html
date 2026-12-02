@@ -2812,6 +2812,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
+      min-width: 0;
     }
     .share-option-title {
       font-size: 14.5px;
@@ -2822,6 +2823,9 @@
       font-size: 12.5px;
       font-weight: 500;
       color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .share-option-badge {
       font-size: 11.5px;
@@ -3651,7 +3655,7 @@
           <button type="button" class="share-option-btn" data-share-scope="all">
             <div class="share-option-text">
               <span class="share-option-title">전체 공유</span>
-              <span class="share-option-desc">영상 전개 흐름 · 시나리오 · 스토리보드 · 스타일프레임 전체</span>
+              <span class="share-option-desc">기획안 · 시나리오 · 스토리보드 · 스타일프레임 전체</span>
             </div>
             <span class="share-option-badge">링크 복사</span>
           </button>
