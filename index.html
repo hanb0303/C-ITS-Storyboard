@@ -1231,6 +1231,319 @@
       box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
     }
 
+    /* RETIREMENT PROJECT (proj_1796178820646) CUSTOM 2-PAGE FLOW DECK */
+    body[data-view="presentation"][data-project="proj_1796178820646"] .slide-item:first-child .slide-canvas {
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .retirement-flow-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      padding: 2px 4px 12px;
+      box-sizing: border-box;
+    }
+    .rf-slide-card {
+      width: 100%;
+      min-height: 590px;
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 20px;
+      box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      padding: 36px 48px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .rf-head {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .rf-kicker {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .rf-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.035em;
+      line-height: 1.25;
+    }
+    .rf-sub {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    /* Page 1: 01 CONCEPT */
+    .rf-concept-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 0.9fr;
+      gap: 20px;
+      align-items: stretch;
+      flex: 1;
+    }
+    .rf-chat-panel {
+      background: #ffffff;
+      border: 1.5px solid var(--border-default);
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .rf-chat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rf-chat-row.right {
+      align-items: flex-end;
+    }
+    .rf-chat-row.left {
+      align-items: flex-start;
+    }
+    .rf-chat-sender {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+    .rf-chat-sender.ai {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .rf-bubble {
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      font-weight: 600;
+      max-width: 92%;
+      word-break: keep-all;
+    }
+    .rf-bubble.user {
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      color: var(--primary-hover);
+      border-top-right-radius: 6px;
+    }
+    .rf-bubble.ai {
+      background: #f3f5f8;
+      border: 1px solid #e5e8eb;
+      color: var(--text-main);
+      font-weight: 500;
+      border-top-left-radius: 6px;
+    }
+    .rf-voice-panel {
+      background: #eff6ff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .rf-voice-heading {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.025em;
+    }
+    .rf-voice-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rf-voice-role {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .rf-voice-desc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    /* Page 2: 02 SEQUENCE */
+    .rf-seq-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto 2.15fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+    }
+    .rf-seq-arrow {
+      color: #94a3b8;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .rf-repeat-box {
+      background: #eff6ff;
+      border: 1.5px solid #dbeafe;
+      border-radius: 18px;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      box-sizing: border-box;
+    }
+    .rf-repeat-label {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+    .rf-repeat-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+    }
+    .rf-step-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-default);
+      border-radius: 16px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      height: 100%;
+      min-height: 215px;
+      box-sizing: border-box;
+    }
+    .rf-step-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .rf-step-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .rf-step-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+    .rf-step-time {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .rf-step-divider {
+      height: 1px;
+      background: #edf2f7;
+      width: 100%;
+      margin: 2px 0;
+    }
+    .rf-step-quote {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+    .rf-step-desc {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .rf-foot {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-top: 4px;
+    }
+    .rf-foot-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+    .rf-foot-sub {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .rf-editable {
+      outline: none !important;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+    .rf-editable[contenteditable="true"] {
+      cursor: text;
+    }
+    .rf-editable[contenteditable="true"]:hover {
+      background-color: rgba(37, 99, 235, 0.04);
+    }
+    .rf-editable[contenteditable="true"]:focus {
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+    @media (max-width: 1050px) {
+      .rf-slide-card {
+        min-height: auto;
+        padding: 24px 20px;
+      }
+      .rf-title {
+        font-size: 22px;
+      }
+      .rf-concept-grid {
+        grid-template-columns: 1fr;
+      }
+      .rf-seq-wrap {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .rf-seq-arrow {
+        transform: rotate(90deg);
+        padding: 2px 0;
+      }
+      .rf-repeat-grid {
+        grid-template-columns: 1fr;
+      }
+      .rf-step-card {
+        min-height: auto;
+      }
+    }
+
     /* SLIDE 2 & REVISION: Crisp, Large-Text 2-Column Script (Auto-Flowing) */
     .script-grid-view {
       display: grid;
@@ -4664,6 +4977,7 @@
   <script>
     const STORAGE_KEY = 'cits-storyboard-v1';
     const DEFAULT_PROJECT_ID = 'cits_mobility';
+    const RETIREMENT_PROJECT_ID = 'proj_1796178820646';
     let currentProjectId = DEFAULT_PROJECT_ID;
     const SLIDE_TEMPLATE_VERSION = 46;
 
@@ -4836,6 +5150,10 @@
           const revNum = slideItem.id.replace('slideRevision_', '');
           expectedTitleHtml = `시나리오 수정본_v.0.${revNum}`;
         } else if (idx === 0) {
+          if (currentProjectId === RETIREMENT_PROJECT_ID || canvas.querySelector('.retirement-flow-deck')) {
+            canvas.querySelector('.slide-header-block')?.remove();
+            return;
+          }
           const isStrategy = canvas.querySelector('.strategy-showcase');
           if (isStrategy) {
             canvas.querySelector('.slide-header-block')?.remove();
@@ -4890,6 +5208,15 @@
         const strategy = canvas.querySelector('.strategy-showcase');
         if (strategy) {
           strategy.querySelectorAll('.strategy-category-tag, .strategy-headline, .strategy-body-lead, .strategy-circle-kw, .strategy-circle-h, .strategy-circle-sub').forEach(el => {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'true');
+          });
+        }
+
+        // Retirement Flow Deck (proj_1796178820646 custom 2-page flow)
+        const retirementDeck = canvas.querySelector('.retirement-flow-deck');
+        if (retirementDeck) {
+          retirementDeck.querySelectorAll('.rf-editable').forEach(el => {
             el.setAttribute('contenteditable', 'true');
             el.setAttribute('spellcheck', 'true');
           });
@@ -5382,10 +5709,14 @@
       if (currentSlide === 0) {
         if (extTools) extTools.style.display = 'none';
         if (slide1Tools) {
-          slide1Tools.style.display = 'flex';
-          const isCircles = slideCanvases[0]?.querySelector('.strategy-showcase') !== null;
-          document.querySelector('#tmplCirclesBtn')?.classList.toggle('active', isCircles);
-          document.querySelector('#tmplStagesBtn')?.classList.toggle('active', !isCircles);
+          if (currentProjectId === RETIREMENT_PROJECT_ID) {
+            slide1Tools.style.display = 'none';
+          } else {
+            slide1Tools.style.display = 'flex';
+            const isCircles = slideCanvases[0]?.querySelector('.strategy-showcase') !== null;
+            document.querySelector('#tmplCirclesBtn')?.classList.toggle('active', isCircles);
+            document.querySelector('#tmplStagesBtn')?.classList.toggle('active', !isCircles);
+          }
         }
         return;
       } else {
@@ -5845,6 +6176,7 @@
           slide.querySelectorAll('.script-unit.ending').forEach(el => el.classList.remove('ending'));
         }
       });
+      ensureRetirementFlowDeck(false);
       enforceSlideHeaders();
       updateNarrationStats();
       updateExternalTools();
@@ -6036,6 +6368,141 @@
       `.trim();
     }
 
+    function getRetirementFlowHtml() {
+      return `
+        <div class="retirement-flow-deck">
+          <!-- Page 1: 01 CONCEPT -->
+          <section class="rf-slide-card" aria-label="01 CONCEPT">
+            <div class="rf-head">
+              <div class="rf-kicker rf-editable" contenteditable="true" spellcheck="true">01 &nbsp;CONCEPT</div>
+              <h3 class="rf-title rf-editable" contenteditable="true" spellcheck="true">아이멤버와 함께 돌아보는 다섯 분의 시간</h3>
+              <p class="rf-sub rf-editable" contenteditable="true" spellcheck="true">AI 채팅으로 진행하고, 사진과 편지로 감사의 마음을 전하는 퇴임식 영상</p>
+            </div>
+
+            <div class="rf-concept-grid">
+              <div class="rf-chat-panel">
+                <div class="rf-chat-row right">
+                  <span class="rf-chat-sender rf-editable" contenteditable="true" spellcheck="true">임직원 일동</span>
+                  <div class="rf-bubble user rf-editable" contenteditable="true" spellcheck="true">아이멤버, 오늘 퇴임식을 준비해 줄 수 있어?</div>
+                </div>
+                <div class="rf-chat-row left">
+                  <span class="rf-chat-sender ai rf-editable" contenteditable="true" spellcheck="true">아이멤버</span>
+                  <div class="rf-bubble ai rf-editable" contenteditable="true" spellcheck="true">안녕하세요, 아이멤버입니다.<br>다섯 분의 새로운 출발을 축하하며,<br>함께한 시간을 돌아보겠습니다.</div>
+                </div>
+              </div>
+
+              <div class="rf-voice-panel">
+                <h4 class="rf-voice-heading rf-editable" contenteditable="true" spellcheck="true">진행과 낭독, 두 가지 목소리</h4>
+                <div class="rf-voice-item">
+                  <span class="rf-voice-role rf-editable" contenteditable="true" spellcheck="true">아이멤버</span>
+                  <p class="rf-voice-desc rf-editable" contenteditable="true" spellcheck="true">축하 인사와 임원별 업적 4~5개 소개<br>또렷하고 친근한 진행</p>
+                </div>
+                <div class="rf-voice-item">
+                  <span class="rf-voice-role rf-editable" contenteditable="true" spellcheck="true">편지 내레이터</span>
+                  <p class="rf-voice-desc rf-editable" contenteditable="true" spellcheck="true">직원들의 실제 편지를<br>차분하고 따뜻하게 낭독</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rf-foot">
+              <div class="rf-foot-title rf-editable" contenteditable="true" spellcheck="true">질문은 채팅창에서, 추억은 화면 가득</div>
+              <div class="rf-foot-sub rf-editable" contenteditable="true" spellcheck="true">짧은 타이핑으로 대화를 시작하고, 사진과 편지에 집중하는 화면으로 전환합니다.</div>
+            </div>
+          </section>
+
+          <!-- Page 2: 02 SEQUENCE -->
+          <section class="rf-slide-card" aria-label="02 SEQUENCE">
+            <div class="rf-head">
+              <div class="rf-kicker rf-editable" contenteditable="true" spellcheck="true">02 &nbsp;SEQUENCE</div>
+              <h3 class="rf-title rf-editable" contenteditable="true" spellcheck="true">업적을 소개하고, 직원들의 편지를 읽습니다</h3>
+              <p class="rf-sub rf-editable" contenteditable="true" spellcheck="true">약 6~7분 구성. 실제 편지 분량에 따라 조정하며 다섯 분의 분량을 균등하게 맞춥니다.</p>
+            </div>
+
+            <div class="rf-seq-wrap">
+              <!-- 01 오프닝 -->
+              <div class="rf-step-card">
+                <div class="rf-step-top">
+                  <span class="rf-step-num rf-editable" contenteditable="true" spellcheck="true">01</span>
+                  <strong class="rf-step-title rf-editable" contenteditable="true" spellcheck="true">오프닝</strong>
+                  <span class="rf-step-time rf-editable" contenteditable="true" spellcheck="true">40초</span>
+                </div>
+                <div class="rf-step-divider"></div>
+                <div class="rf-step-quote rf-editable" contenteditable="true" spellcheck="true">“퇴임식을 준비해줘.”</div>
+                <p class="rf-step-desc rf-editable" contenteditable="true" spellcheck="true">아이멤버 등장<br>새로운 출발을 축하</p>
+              </div>
+
+              <div class="rf-seq-arrow" aria-hidden="true">→</div>
+
+              <!-- 02~03 반복 구간 -->
+              <div class="rf-repeat-box">
+                <div class="rf-repeat-label rf-editable" contenteditable="true" spellcheck="true">02–03 구간을 다섯 분께 동일하게 반복</div>
+                <div class="rf-repeat-grid">
+                  <div class="rf-step-card">
+                    <div class="rf-step-top">
+                      <span class="rf-step-num rf-editable" contenteditable="true" spellcheck="true">02</span>
+                      <strong class="rf-step-title rf-editable" contenteditable="true" spellcheck="true">업적 소개</strong>
+                      <span class="rf-step-time rf-editable" contenteditable="true" spellcheck="true">25~30초</span>
+                    </div>
+                    <div class="rf-step-divider"></div>
+                    <div class="rf-step-quote rf-editable" contenteditable="true" spellcheck="true">“발자취를 보여줘.”</div>
+                    <p class="rf-step-desc rf-editable" contenteditable="true" spellcheck="true">주요 업적 4~5개<br>관련 사진과 함께 소개</p>
+                  </div>
+
+                  <div class="rf-seq-arrow" aria-hidden="true">→</div>
+
+                  <div class="rf-step-card">
+                    <div class="rf-step-top">
+                      <span class="rf-step-num rf-editable" contenteditable="true" spellcheck="true">03</span>
+                      <strong class="rf-step-title rf-editable" contenteditable="true" spellcheck="true">편지 낭독</strong>
+                      <span class="rf-step-time rf-editable" contenteditable="true" spellcheck="true">35초</span>
+                    </div>
+                    <div class="rf-step-divider"></div>
+                    <div class="rf-step-quote rf-editable" contenteditable="true" spellcheck="true">“편지도 읽어줘.”</div>
+                    <p class="rf-step-desc rf-editable" contenteditable="true" spellcheck="true">실제 직원 편지 낭독<br>사진과 문장별 자막</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rf-seq-arrow" aria-hidden="true">→</div>
+
+              <!-- 04 엔딩 -->
+              <div class="rf-step-card">
+                <div class="rf-step-top">
+                  <span class="rf-step-num rf-editable" contenteditable="true" spellcheck="true">04</span>
+                  <strong class="rf-step-title rf-editable" contenteditable="true" spellcheck="true">엔딩</strong>
+                  <span class="rf-step-time rf-editable" contenteditable="true" spellcheck="true">20~30초</span>
+                </div>
+                <div class="rf-step-divider"></div>
+                <div class="rf-step-quote rf-editable" contenteditable="true" spellcheck="true">“우리 마음을 전해줘.”</div>
+                <p class="rf-step-desc rf-editable" contenteditable="true" spellcheck="true">다섯 분께 감사 인사<br>박수로 행사장과 연결</p>
+              </div>
+            </div>
+
+            <div class="rf-foot">
+              <div class="rf-foot-title rf-editable" contenteditable="true" spellcheck="true">채팅 질문 &nbsp;→&nbsp; 업적 카드와 사진 &nbsp;→&nbsp; 전체 화면의 편지 낭독</div>
+              <div class="rf-foot-sub rf-editable" contenteditable="true" spellcheck="true">아이멤버는 진행을 맡고, 별도 내레이터의 목소리가 편지의 감정을 전달합니다.</div>
+            </div>
+          </section>
+        </div>
+      `.trim();
+    }
+
+    function ensureRetirementFlowDeck(triggerSave = false) {
+      if (currentProjectId !== RETIREMENT_PROJECT_ID) return false;
+      refreshSlideReferences();
+      const slide0 = slideCanvases[0];
+      if (!slide0) return false;
+      if (!slide0.querySelector('.retirement-flow-deck')) {
+        slide0.innerHTML = getRetirementFlowHtml();
+        enforceSlideHeaders();
+        ensureEditableAttributes();
+        applyViewerModeLock();
+        if (triggerSave && !isViewerMode) scheduleSave();
+        return true;
+      }
+      return false;
+    }
+
     function switchSlide1Template(mode) {
       refreshSlideReferences();
       const canvas = slideCanvases[0];
@@ -6164,6 +6631,7 @@
 
     async function openProject(projectId, initialViewMode = 'presentation') {
       currentProjectId = projectId || DEFAULT_PROJECT_ID;
+      document.body.dataset.project = currentProjectId;
       currentSlide = 0;
       currentStyleframe = 0;
       updateProjectUrl(currentProjectId);
@@ -6364,6 +6832,7 @@
     }
 
     async function loadProjectData(projectId) {
+      document.body.dataset.project = projectId || DEFAULT_PROJECT_ID;
       setSyncStatus('saving', '프로젝트 로드 중');
       try {
         if (projectId === DEFAULT_PROJECT_ID) {
@@ -6470,6 +6939,7 @@
             renderCardsView();
           }
         }
+        ensureRetirementFlowDeck(true);
         enforceSlideHeaders();
         updateNarrationStats();
         updateExternalTools();
@@ -7318,6 +7788,7 @@
         }
         slide.querySelectorAll('.script-unit.ending').forEach(el => el.classList.remove('ending'));
       });
+      ensureRetirementFlowDeck(false);
       enforceSlideHeaders();
       document.querySelectorAll('.slide-canvas .slide-header-tools').forEach(el => el.remove());
       const draftNav = document.querySelector('.sidebar-nav-item[data-slide-index="1"]');
