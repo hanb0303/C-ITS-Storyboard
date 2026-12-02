@@ -224,16 +224,20 @@
     .sidebar-header {
       padding: 0 4px 14px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
     .sidebar-brand-title {
       margin: 0;
-      font-size: 17px;
+      width: 100%;
+      font-size: 16.5px;
       font-weight: 800;
       color: #0f172a;
       letter-spacing: -0.03em;
-      line-height: 1.2;
+      line-height: 1.3;
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     .sync-status-badge {
       display: inline-flex;
@@ -3365,7 +3369,7 @@
       </div>
 
       <div class="sidebar-header">
-        <h2 class="sidebar-brand-title">C-ITS 기획</h2>
+        <h2 class="sidebar-brand-title" id="sidebarBrandTitle">C-ITS 기획</h2>
         <div class="sync-status-badge" id="syncStatusBadge" title="클라우드 실시간 동기화 상태">
           <span class="sync-dot"></span>
           <span class="sync-text">동기화됨</span>
@@ -3823,6 +3827,20 @@
     const template = document.querySelector('#sceneTemplate');
     const filePicker = document.querySelector('#filePicker');
     const title = document.querySelector('#projectTitle');
+    const sidebarBrandTitle = document.querySelector('#sidebarBrandTitle');
+
+    function syncProjectTitleUI(newTitle) {
+      const clean = (newTitle || '').trim();
+      if (!clean) return;
+      if (title) title.innerText = clean;
+      if (sidebarBrandTitle) {
+        sidebarBrandTitle.innerText = clean;
+        sidebarBrandTitle.title = clean;
+      }
+      if (document.body.getAttribute('data-view') !== 'dashboard') {
+        document.title = `${clean} - 스토리보드 스튜디오`;
+      }
+    }
     const narrationSummary = document.querySelector('#narrationSummary strong');
     let slideCanvases = [...document.querySelectorAll('.slide-canvas')];
     let defaultSlideContent = slideCanvases.map(slide => slide.innerHTML);
@@ -4809,9 +4827,9 @@
       if (!data) return;
       if (title && document.activeElement !== title) {
         if (currentProjectId === DEFAULT_PROJECT_ID) {
-          title.innerText = '[전사] 강릉 모빌리티 C-ITS 영상';
+          syncProjectTitleUI('[전사] 강릉 모빌리티 C-ITS 영상');
         } else if (data.title) {
-          title.innerText = data.title;
+          syncProjectTitleUI(data.title);
         }
       }
       document.querySelectorAll('.revision-slide').forEach(s => s.remove());
@@ -5087,9 +5105,9 @@
         showStoryboard();
       }
 
-      // Update document title with project title
+      // Update document & sidebar title with project title
       if (title && title.innerText) {
-        document.title = `${title.innerText} - 스토리보드 스튜디오`;
+        syncProjectTitleUI(title.innerText);
       }
     }
 
@@ -5248,7 +5266,7 @@
           } catch(e) {
             loadData({ scenes: initialScenes });
           }
-          if (title) title.innerText = '[전사] 강릉 모빌리티 C-ITS 영상';
+          syncProjectTitleUI('[전사] 강릉 모빌리티 C-ITS 영상');
           if (db) {
             const metaDoc = await db.collection('cits_storyboard_meta').doc('current').get();
             if (metaDoc.exists) {
@@ -5515,8 +5533,7 @@
       renderCardsView();
 
       // 5. INSTANT VIEW TRANSITION: presentation mode
-      if (title) title.innerText = titleClean;
-      document.title = `${titleClean} - 스토리보드 스튜디오`;
+      syncProjectTitleUI(titleClean);
       document.body.setAttribute('data-view', 'presentation');
       showPresentation(0);
       toast(`🎉 새 프로젝트 '${titleClean}'이 생성되었습니다!`);
@@ -5620,8 +5637,8 @@
           }
         }
 
-        if (currentProjectId === projectId && title) {
-          title.innerText = cleanTitle;
+        if (currentProjectId === projectId) {
+          syncProjectTitleUI(cleanTitle);
         }
 
         toast(`✏️ '${cleanTitle}'(으)로 이름이 변경되었습니다.`);
@@ -5964,7 +5981,7 @@
 
     function loadData(data) {
       if (!data) return;
-      if (data.title && title) title.innerText = data.title;
+      if (data.title) syncProjectTitleUI(data.title);
 
       // Clear existing revision slides from previous project
       document.querySelectorAll('.revision-slide').forEach(s => s.remove());
