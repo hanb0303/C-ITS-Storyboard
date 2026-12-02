@@ -39,7 +39,6 @@
     * { box-sizing: border-box; }
     html {
       color-scheme: light;
-      scrollbar-gutter: stable;
     }
     /* Globally eliminate harsh browser-default focus rectangles on contenteditable elements */
     [contenteditable],
@@ -3810,6 +3809,44 @@
       line-height: 1.45;
       word-break: break-word;
     }
+    .fb-drawer-footer {
+      padding: 12px 16px;
+      border-top: 1px solid #f1f5f9;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .fb-drawer-clear-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all .15s ease;
+      font-family: inherit;
+    }
+    .fb-drawer-clear-btn:hover:not(:disabled) {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .fb-drawer-clear-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      color: #94a3b8;
+    }
+    body[data-mode="view"] .fb-drawer-footer {
+      display: none !important;
+    }
     @media (max-width: 900px) {
       .fb-drawer {
         top: auto;
@@ -4235,6 +4272,12 @@
       <button type="button" class="fb-filter-btn" data-fb-filter="resolved">해결됨</button>
     </div>
     <div class="fb-drawer-list" id="fbDrawerList"></div>
+    <div class="fb-drawer-footer" id="fbDrawerFooter">
+      <button type="button" class="fb-drawer-clear-btn" id="fbClearAllBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <span>전체 삭제</span>
+      </button>
+    </div>
   </aside>
 
   <div class="app-layout">
@@ -10362,6 +10405,8 @@
     function renderFeedbackDrawer() {
       const items = getScopedFeedbackItems();
       if (fbTotalCountBadge) fbTotalCountBadge.textContent = String(items.length);
+      const clearAllBtn = document.querySelector('#fbClearAllBtn');
+      if (clearAllBtn) clearAllBtn.disabled = items.length === 0;
       if (!fbDrawerListEl) return;
 
       const filtered = items.filter(it => {
@@ -10440,6 +10485,29 @@
     });
     document.querySelector('#fbDrawerCloseBtn')?.addEventListener('click', () => {
       fbDrawerEl?.classList.remove('open');
+    });
+    document.querySelector('#fbClearAllBtn')?.addEventListener('click', async () => {
+      if (isViewerMode || !db || !currentProjectId) return;
+      const items = getScopedFeedbackItems();
+      if (!items.length) return;
+      if (!confirm(`등록된 피드백 메모 ${items.length}개를 모두 삭제하시겠습니까?`)) return;
+      const btn = document.querySelector('#fbClearAllBtn');
+      if (btn) btn.disabled = true;
+      try {
+        const colRef = db.collection('sb_feedbacks').doc(currentProjectId).collection('items');
+        for (let i = 0; i < items.length; i += 450) {
+          const chunk = items.slice(i, i + 450);
+          const batch = db.batch();
+          chunk.forEach(it => batch.delete(colRef.doc(it.id)));
+          await batch.commit();
+        }
+        closeFeedbackPopover();
+        showToast('모든 피드백 메모가 삭제되었습니다.');
+      } catch (err) {
+        console.error('Clear all feedbacks error:', err);
+        showToast('전체 삭제 중 오류가 발생했습니다.');
+        if (btn) btn.disabled = false;
+      }
     });
     document.querySelectorAll('[data-fb-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
