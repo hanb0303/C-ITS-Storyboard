@@ -2748,6 +2748,7 @@
     }
     body[data-mode="view"] .sidebar-action-box,
     body[data-mode="view"] .sidebar-sub-del-btn,
+    body[data-mode="view"] #addBtn,
     body[data-mode="view"] #addSceneBtn,
     body[data-mode="view"] #sfAddFrameBtn,
     body[data-mode="view"] #sfDeleteFrameBtn,
@@ -2759,6 +2760,11 @@
     body[data-mode="view"] .slide-external-tools,
     body[data-mode="view"] .slide1-template-tools {
       display: none !important;
+    }
+    body[data-mode="view"] .image-zone.empty,
+    body[data-mode="view"] .sf-image-zone:not(.has-image) {
+      pointer-events: none !important;
+      cursor: default !important;
     }
     body[data-mode="view"] .sidebar-workspace-header {
       display: none !important;
@@ -4180,6 +4186,15 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function applyViewerModeLock() {
       if (!isViewerMode) return;
       document.body.setAttribute('data-mode', 'view');
@@ -5171,23 +5186,29 @@
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true }).catch(() => {});
         } else if (currentProjectId) {
-          // Custom Project: save via robust subcollection handler
-          const sceneList = sceneElements.map((sceneEl, idx) => ({
-            order: idx,
-            motion: getEditableText(sceneEl.querySelector('.motion')),
-            narration: getEditableText(sceneEl.querySelector('.narration')),
-            image: sceneEl.querySelector('.image-zone img')?.src || ''
-          }));
+          // Custom Project: compress >500KB scene images and save meta+scenes without redundant styleframes rewrite
+          const sceneList = [];
+          for (let idx = 0; idx < sceneElements.length; idx++) {
+            const sceneEl = sceneElements[idx];
+            let imgSrc = sceneEl.querySelector('.image-zone img')?.src || '';
+            if (imgSrc.length > 500000) {
+              try {
+                imgSrc = await compressImage(imgSrc, 1000, 0.65);
+                const domImg = sceneEl.querySelector('.image-zone img');
+                if (domImg) domImg.src = imgSrc;
+              } catch (errCompress) {
+                console.warn('Custom scene compression error:', errCompress);
+              }
+            }
+            sceneList.push({
+              order: idx,
+              motion: getEditableText(sceneEl.querySelector('.motion')),
+              narration: getEditableText(sceneEl.querySelector('.narration')),
+              image: imgSrc
+            });
+          }
 
-          const sfList = (styleframes || []).map((sf, idx) => ({
-            id: sf.id || `sf_${idx + 1}`,
-            title: sf.title || '',
-            desc: sf.desc || '',
-            image: (sf.image && sf.image.length < 500000) ? sf.image : '',
-            order: idx
-          }));
-
-          await saveCustomProjectData(currentProjectId, currentMeta, sceneList, sfList);
+          await saveCustomProjectData(currentProjectId, currentMeta, sceneList, styleframes || [], false);
         }
         setSyncStatus('synced', '동기화됨');
       } catch (err) {
@@ -5833,7 +5854,7 @@
       }
     }
 
-    async function saveCustomProjectData(projectId, meta, scenes, sfList) {
+    async function saveCustomProjectData(projectId, meta, scenes, sfList, includeStyleframes = true) {
       if (!projectId) return;
 
       // 1. Immediate Local Storage cache
@@ -5858,9 +5879,9 @@
       await db.collection('sb_projects_meta').doc(projectId).set({
         id: projectId,
         title: meta.title || '새 프로젝트',
-        slideCount: (meta.slides || []).length || 6,
-        sceneCount: (scenes || []).length || 10,
-        styleframeCount: (sfList || []).length || 9,
+        slideCount: (meta.slides || []).length || 2,
+        sceneCount: (scenes || []).length,
+        styleframeCount: (sfList || []).length,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
 
@@ -5874,49 +5895,69 @@
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
 
-      // 4. Batch write scenes subcollection
-      if (scenes && scenes.length) {
-        const scenesCol = db.collection('projects_data').doc(projectId).collection('scenes');
-        const batch = db.batch();
-        scenes.forEach((sc, idx) => {
-          const docId = `scene_${String(idx).padStart(2, '0')}`;
-          batch.set(scenesCol.doc(docId), {
-            id: docId,
-            order: idx,
-            motion: sc.motion || '',
-            narration: sc.narration || '',
-            image: sc.image || '',
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
+      // 4. Batch write scenes subcollection + clean up deleted scenes
+      const scenesCol = db.collection('projects_data').doc(projectId).collection('scenes');
+      const batch = db.batch();
+      const validSceneIds = new Set();
+      (scenes || []).forEach((sc, idx) => {
+        const docId = `scene_${String(idx).padStart(2, '0')}`;
+        validSceneIds.add(docId);
+        batch.set(scenesCol.doc(docId), {
+          id: docId,
+          order: idx,
+          motion: sc.motion || '',
+          narration: sc.narration || '',
+          image: sc.image || '',
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        await batch.commit();
-      }
+      });
+      try {
+        const existingScenes = await scenesCol.get();
+        existingScenes.forEach(d => {
+          if (!validSceneIds.has(d.id)) batch.delete(d.ref);
+        });
+      } catch (eClean) {}
+      await batch.commit();
 
-      // 5. Batch write styleframes subcollection
-      if (sfList && sfList.length) {
+      // 5. Batch write styleframes subcollection + clean up deleted frames
+      if (includeStyleframes && sfList) {
         const sfCol = db.collection('projects_data').doc(projectId).collection('styleframes');
         const sfBatch = db.batch();
-        sfList.forEach((sf, idx) => {
+        const validSfIds = new Set();
+        for (let idx = 0; idx < sfList.length; idx++) {
+          const sf = sfList[idx];
           const docId = sf.id || `sf_${String(idx + 1).padStart(2, '0')}`;
+          validSfIds.add(docId);
+          let imgSrc = sf.image || '';
+          if (imgSrc.length > 500000) {
+            try { imgSrc = await compressImage(imgSrc, 1600, 0.78); } catch (e) {}
+          }
           sfBatch.set(sfCol.doc(docId), {
             id: docId,
             order: idx,
             title: sf.title || '',
             desc: sf.desc || '',
-            image: (sf.image && sf.image.length < 500000) ? sf.image : '',
+            image: imgSrc,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           });
-        });
+        }
+        try {
+          const existingSf = await sfCol.get();
+          existingSf.forEach(d => {
+            if (!validSfIds.has(d.id)) sfBatch.delete(d.ref);
+          });
+        } catch (eClean) {}
         await sfBatch.commit();
       }
     }
 
     function getBlankProjectData(projectTitle) {
       const titleClean = (projectTitle || '').trim() || '새 스토리보드 프로젝트';
+      const safeTitle = escapeHtml(titleClean);
 
       const slide1Html = `
         <div class="slide-header-block" contenteditable="false" spellcheck="false">
-          <h3 class="slide-title" contenteditable="false" spellcheck="false">${titleClean}</h3>
+          <h3 class="slide-title" contenteditable="false" spellcheck="false">${safeTitle}</h3>
         </div>
         <div class="flow-showcase">
           <div class="showcase-card">
@@ -6517,8 +6558,10 @@
       updateExternalTools();
       saveToLocalStorage();
       saveToFirestore();
-      if (typeof saveStyleframesImmediately === 'function') {
-        saveStyleframesImmediately();
+      if ((typeof sfSaveTimer !== 'undefined' && sfSaveTimer) || (typeof pendingSfSave !== 'undefined' && pendingSfSave)) {
+        if (typeof saveStyleframesImmediately === 'function') {
+          saveStyleframesImmediately();
+        }
       }
     }
 
@@ -6607,6 +6650,15 @@
       }
     });
     window.addEventListener('beforeunload', saveImmediately);
+    window.addEventListener('pagehide', saveImmediately);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && !isViewerMode) {
+        if (saveTimer) saveImmediately();
+        if (typeof sfSaveTimer !== 'undefined' && sfSaveTimer && typeof saveStyleframesImmediately === 'function') {
+          saveStyleframesImmediately();
+        }
+      }
+    });
 
     // Scenario script column navigation (Tab / Shift+Tab)
     document.addEventListener('keydown', e => {
@@ -7256,7 +7308,6 @@
     window.addEventListener('keydown', e => {
       // 1. Do not handle navigation if any lightbox/modal is actively showing (optimized check)
       if (imageLightbox?.classList.contains('active') ||
-          styleframeLightbox?.classList.contains('active') ||
           document.querySelector('.lightbox.active')) return;
 
       // 2. Do not trigger navigation if currently typing in any input, textarea, or contenteditable
@@ -8213,22 +8264,35 @@
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
           }, { merge: true }).catch(() => {});
         } else if (currentProjectId) {
-          const sfList = styleframes.map((sf, idx) => ({
-            id: sf.id || `sf_${idx + 1}`,
-            title: sf.title || '',
-            desc: sf.desc || '',
-            image: (sf.image && sf.image.length < 500000) ? sf.image : '',
-            order: idx
-          }));
           const sfCol = db.collection('projects_data').doc(currentProjectId).collection('styleframes');
           const sfBatch = db.batch();
-          sfList.forEach((sf, idx) => {
+          const validSfIds = new Set();
+          for (let idx = 0; idx < styleframes.length; idx++) {
+            const sf = styleframes[idx];
             const docId = sf.id || `sf_${String(idx + 1).padStart(2, '0')}`;
+            validSfIds.add(docId);
+            let imgSrc = sf.image || '';
+            if (imgSrc.length > 500000) {
+              try {
+                imgSrc = await compressImage(imgSrc, 1600, 0.78);
+                sf.image = imgSrc;
+              } catch (errCompress) {}
+            }
             sfBatch.set(sfCol.doc(docId), {
-              ...sf,
+              id: docId,
+              title: sf.title || '',
+              desc: sf.desc || '',
+              image: imgSrc,
+              order: idx,
               updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             });
-          });
+          }
+          try {
+            const existingSnap = await sfCol.get();
+            existingSnap.forEach(d => {
+              if (!validSfIds.has(d.id)) sfBatch.delete(d.ref);
+            });
+          } catch (eClean) {}
           await sfBatch.commit();
           db.collection('sb_projects_meta').doc(currentProjectId).set({
             styleframeCount: styleframes.length,
