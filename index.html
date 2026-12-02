@@ -3304,6 +3304,481 @@
       gap: 6px;
     }
 
+    /* Dashboard Card Share Links Bar */
+    .project-card-share-bar {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .project-card-share-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: -0.01em;
+    }
+    .project-card-share-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .share-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .share-link-chip:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+    }
+    .share-chip-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 5px;
+      margin-left: 2px;
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      color: #2563eb;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .share-chip-copy:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .share-chip-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+    }
+    .share-chip-remove:hover {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    /* ========================================================
+       CLICK-ANYWHERE FEEDBACK MEMO SYSTEM
+       ======================================================== */
+    body[data-view="dashboard"] #fbFloatingBar,
+    body[data-view="dashboard"] #fbModeBanner,
+    body[data-view="dashboard"] #fbPopover,
+    body[data-view="dashboard"] #fbDrawer {
+      display: none !important;
+    }
+
+    .fb-anchor-host {
+      position: relative !important;
+    }
+    .fb-pin-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: visible;
+    }
+    .fb-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+      transition: transform .15s ease, background-color .15s ease;
+      padding: 0;
+      font-family: inherit;
+      z-index: 2;
+    }
+    .fb-pin:hover {
+      transform: translate(-50%, -50%) scale(1.14);
+      z-index: 4;
+    }
+    .fb-pin.active {
+      background: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28), 0 4px 12px rgba(15, 23, 42, 0.28);
+      z-index: 5;
+    }
+    .fb-pin.resolved {
+      background: #94a3b8;
+      opacity: 0.78;
+    }
+
+    /* Memo Mode Active Visuals */
+    .fb-mode-banner {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2300;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      white-space: nowrap;
+    }
+    body.is-memo-mode .fb-mode-banner {
+      display: inline-flex;
+    }
+    .fb-mode-banner-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.is-memo-mode .slide-canvas,
+    body.is-memo-mode .slide-canvas *,
+    body.is-memo-mode .scene .image-zone,
+    body.is-memo-mode .scene .motion,
+    body.is-memo-mode .scene .narration,
+    body.is-memo-mode .sf-image-zone,
+    body.is-memo-mode .sf-card-img-zone,
+    body.is-memo-mode .sf-info-pane {
+      cursor: crosshair !important;
+    }
+    body.is-memo-mode .image-zone.empty,
+    body.is-memo-mode .sf-image-zone:not(.has-image) {
+      pointer-events: auto !important;
+    }
+
+    /* Floating Bar */
+    .fb-floating-bar {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fb-fab-btn {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      transition: all .15s ease;
+      font-family: inherit;
+    }
+    .fb-fab-btn:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+    .fb-fab-btn.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .fb-fab-btn.primary:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+    body.is-memo-mode #fbToggleModeBtn {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #ffffff;
+    }
+
+    /* Singleton Popover */
+    .fb-popover {
+      display: none;
+      position: fixed;
+      z-index: 2500;
+      width: 296px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+      padding: 14px;
+      box-sizing: border-box;
+    }
+    .fb-popover.open {
+      display: block;
+    }
+    .fb-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .fb-pop-author-input {
+      flex: 1;
+      min-width: 0;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .fb-pop-author-input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .fb-pop-author-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .fb-pop-time {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+    .fb-pop-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .fb-pop-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #0f172a;
+      font-family: inherit;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .fb-pop-textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .fb-pop-read-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .fb-pop-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .fb-pop-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .fb-pop-btn.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .fb-pop-btn.resolve {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+    .fb-pop-btn.danger {
+      color: #dc2626;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    /* Drawer */
+    .fb-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 330px;
+      max-width: 100vw;
+      background: #ffffff;
+      border-left: 1px solid #e2e8f0;
+      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.12);
+      z-index: 2400;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .22s ease;
+    }
+    .fb-drawer.open {
+      transform: translateX(0);
+    }
+    .fb-drawer-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fb-drawer-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .fb-drawer-filters {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .fb-filter-btn {
+      flex: 1;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fb-filter-btn.active {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #2563eb;
+    }
+    .fb-drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fb-drawer-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all .15s ease;
+      background: #ffffff;
+      text-align: left;
+    }
+    .fb-drawer-item:hover {
+      border-color: #2563eb;
+      background: #f8faff;
+    }
+    .fb-drawer-item.resolved {
+      opacity: 0.65;
+      background: #f8fafc;
+    }
+    .fb-drawer-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .fb-drawer-item-loc {
+      font-size: 11px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .fb-drawer-item-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .fb-drawer-item-text {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    @media (max-width: 900px) {
+      .fb-floating-bar {
+        right: 14px;
+        bottom: 14px;
+      }
+      .fb-drawer {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 62vh;
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(100%);
+      }
+      .fb-drawer.open {
+        transform: translateY(0);
+      }
+    }
+
     /* Dropdown */
     .project-card-dropdown {
       position: absolute;
@@ -3691,6 +4166,37 @@
       </div>
     </div>
   </div>
+
+  <!-- Feedback Memo UI Overlay -->
+  <div class="fb-mode-banner" id="fbModeBanner">
+    <span>피드백을 남길 위치를 클릭하세요</span>
+    <button type="button" class="fb-mode-banner-close" id="fbBannerCloseBtn">종료 (ESC)</button>
+  </div>
+
+  <div class="fb-floating-bar" id="fbFloatingBar">
+    <button type="button" class="fb-fab-btn" id="fbToggleDrawerBtn" title="메모 목록 보기">
+      <span>📋 메모 목록</span>
+      <span id="fbTotalCountBadge">0</span>
+    </button>
+    <button type="button" class="fb-fab-btn primary" id="fbToggleModeBtn" title="원하는 위치에 메모 남기기 (단축키 M)">
+      <span>💬 메모 남기기</span>
+    </button>
+  </div>
+
+  <div class="fb-popover" id="fbPopover" role="dialog" aria-label="피드백 메모"></div>
+
+  <aside class="fb-drawer" id="fbDrawer" aria-label="피드백 메모 목록">
+    <div class="fb-drawer-header">
+      <h3 class="fb-drawer-title">피드백 메모</h3>
+      <button type="button" class="studio-modal-close-btn" id="fbDrawerCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="fb-drawer-filters">
+      <button type="button" class="fb-filter-btn active" data-fb-filter="all">전체</button>
+      <button type="button" class="fb-filter-btn" data-fb-filter="open">미해결</button>
+      <button type="button" class="fb-filter-btn" data-fb-filter="resolved">해결됨</button>
+    </div>
+    <div class="fb-drawer-list" id="fbDrawerList"></div>
+  </aside>
 
   <div class="app-layout">
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -5561,6 +6067,8 @@
       }
 
       clearCustomProjectSync();
+      if (typeof clearFeedbackSync === 'function') clearFeedbackSync();
+      if (typeof setFeedbackPinMode === 'function') setFeedbackPinMode(false);
       currentProjectId = null;
       updateProjectUrl(null);
       document.body.setAttribute('data-view', 'dashboard');
@@ -5594,6 +6102,9 @@
         initCustomProjectSync(currentProjectId);
       } else {
         clearCustomProjectSync();
+      }
+      if (typeof initFeedbackSync === 'function') {
+        initFeedbackSync(currentProjectId);
       }
     }
 
@@ -5686,6 +6197,36 @@
 
         const escapeStr = str => (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+        let localScopes = [];
+        try {
+          localScopes = JSON.parse(localStorage.getItem(`cits_shared_scopes_${proj.id}`) || '[]');
+        } catch(e) {}
+        const sharedScopes = Array.isArray(proj.sharedScopes) && proj.sharedScopes.length
+          ? proj.sharedScopes
+          : (Array.isArray(localScopes) ? localScopes : []);
+
+        const scopeChipLabels = {
+          all: '전체 보기',
+          storyboard: '스토리보드만',
+          styleframes: '스타일프레임만',
+          sb_sf: '스토리보드+스타일프레임'
+        };
+
+        const shareBarHtml = sharedScopes.length ? `
+          <div class="project-card-share-bar">
+            <span class="project-card-share-label">공유된 주소 바로가기</span>
+            <div class="project-card-share-chips">
+              ${sharedScopes.map(sc => `
+                <div class="share-link-chip" data-action="open-shared" data-scope="${escapeStr(sc)}" title="새 탭에서 공유 화면 열기">
+                  <span>🔗 ${escapeStr(scopeChipLabels[sc] || '전체 보기')} ↗</span>
+                  <button type="button" class="share-chip-copy" data-action="copy-shared" data-scope="${escapeStr(sc)}" title="링크 복사">복사</button>
+                  <button type="button" class="share-chip-remove" data-action="remove-shared" data-scope="${escapeStr(sc)}" title="목록에서 숨기기">×</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
         return `
           <article class="project-card ${isDefault ? 'is-default' : ''}" data-id="${proj.id}">
             <div class="project-card-header">
@@ -5732,6 +6273,7 @@
               <span class="project-card-date">수정: ${dateStr}</span>
               <span class="project-card-open-hint">열기 →</span>
             </div>
+            ${shareBarHtml}
           </article>
         `;
       }).join('');
@@ -6063,6 +6605,7 @@
       document.body.setAttribute('data-view', 'presentation');
       showPresentation(0);
       initCustomProjectSync(newId);
+      if (typeof initFeedbackSync === 'function') initFeedbackSync(newId);
       toast(`🎉 새 프로젝트 '${titleClean}'이 생성되었습니다!`);
 
       // 6. Sync to Cloud in background (failsafe)
@@ -6239,6 +6782,52 @@
       const shareModal = document.querySelector('#shareOptionsModal');
       const shareCloseBtn = document.querySelector('#shareOptionsCloseBtn');
 
+      async function recordProjectShareScope(projectId, scope) {
+        if (!projectId) return;
+        const sc = scope || 'all';
+        let nextScopes = [];
+        try {
+          const cached = studioProjectsCache.find(p => p.id === projectId);
+          const localExisting = JSON.parse(localStorage.getItem(`cits_shared_scopes_${projectId}`) || '[]');
+          const base = (cached && Array.isArray(cached.sharedScopes)) ? cached.sharedScopes : (Array.isArray(localExisting) ? localExisting : []);
+          nextScopes = [sc, ...base.filter(x => x !== sc)].slice(0, 4);
+          if (cached) cached.sharedScopes = nextScopes;
+          localStorage.setItem(`cits_shared_scopes_${projectId}`, JSON.stringify(nextScopes));
+          if (document.body.getAttribute('data-view') === 'dashboard') {
+            renderProjectsGrid(studioProjectsCache);
+          }
+          if (db) {
+            await db.collection('sb_projects_meta').doc(projectId).set({
+              sharedScopes: nextScopes
+            }, { merge: true });
+          }
+        } catch(e) {
+          console.warn('Record share scope warn:', e);
+        }
+      }
+
+      async function removeProjectShareScope(projectId, scope) {
+        if (!projectId || !scope) return;
+        try {
+          const cached = studioProjectsCache.find(p => p.id === projectId);
+          const localExisting = JSON.parse(localStorage.getItem(`cits_shared_scopes_${projectId}`) || '[]');
+          const base = (cached && Array.isArray(cached.sharedScopes)) ? cached.sharedScopes : (Array.isArray(localExisting) ? localExisting : []);
+          const nextScopes = base.filter(x => x !== scope);
+          if (cached) cached.sharedScopes = nextScopes;
+          localStorage.setItem(`cits_shared_scopes_${projectId}`, JSON.stringify(nextScopes));
+          if (document.body.getAttribute('data-view') === 'dashboard') {
+            renderProjectsGrid(studioProjectsCache);
+          }
+          if (db) {
+            await db.collection('sb_projects_meta').doc(projectId).set({
+              sharedScopes: nextScopes
+            }, { merge: true });
+          }
+        } catch(e) {
+          console.warn('Remove share scope warn:', e);
+        }
+      }
+
       function openShareModal(projectId) {
         targetShareProjectId = projectId || currentProjectId || DEFAULT_PROJECT_ID;
         if (shareModal) shareModal.style.display = 'flex';
@@ -6261,6 +6850,7 @@
         if (!isViewerMode && pid === currentProjectId) saveImmediately();
         const shareUrl = getProjectShareUrl(pid, true, scope);
         closeShareModal();
+        recordProjectShareScope(pid, scope);
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(shareUrl);
@@ -6474,9 +7064,51 @@
           return;
         }
 
+        // Shared link bar actions on dashboard card
+        const copySharedBtn = e.target.closest('[data-action="copy-shared"]');
+        if (copySharedBtn) {
+          e.stopPropagation();
+          const card = copySharedBtn.closest('.project-card');
+          const projId = card?.dataset.id;
+          const sc = copySharedBtn.dataset.scope || 'all';
+          if (projId) {
+            const url = getProjectShareUrl(projId, true, sc);
+            try {
+              await navigator.clipboard.writeText(url);
+              toast('🔗 공유 링크가 복사되었습니다!');
+            } catch(err) {
+              prompt('공유 링크:', url);
+            }
+          }
+          return;
+        }
+
+        const removeSharedBtn = e.target.closest('[data-action="remove-shared"]');
+        if (removeSharedBtn) {
+          e.stopPropagation();
+          const card = removeSharedBtn.closest('.project-card');
+          const projId = card?.dataset.id;
+          const sc = removeSharedBtn.dataset.scope || 'all';
+          if (projId) await removeProjectShareScope(projId, sc);
+          return;
+        }
+
+        const openSharedChip = e.target.closest('[data-action="open-shared"]');
+        if (openSharedChip) {
+          e.stopPropagation();
+          const card = openSharedChip.closest('.project-card');
+          const projId = card?.dataset.id;
+          const sc = openSharedChip.dataset.scope || 'all';
+          if (projId) {
+            const url = getProjectShareUrl(projId, true, sc);
+            window.open(url, '_blank', 'noopener');
+          }
+          return;
+        }
+
         // Clicking card opens project in presentation view
         const card = e.target.closest('.project-card');
-        if (card && !e.target.closest('button, input, select, .project-card-dropdown')) {
+        if (card && !e.target.closest('button, input, select, .project-card-dropdown, .project-card-share-bar')) {
           const projId = card.dataset.id;
           if (projId) {
             await openProject(projId, 'presentation');
@@ -9112,6 +9744,568 @@
 
     initFirestoreSync();
     initStyleframeFirestoreSync();
+
+    // ========================================================
+    // CLICK-ANYWHERE FEEDBACK MEMO SYSTEM (Zero-Drift & Isolated)
+    // ========================================================
+    const ALLOWED_VIEWS_BY_SCOPE = {
+      all: ['presentation', 'storyboard', 'styleframes'],
+      storyboard: ['storyboard'],
+      styleframes: ['styleframes'],
+      sb_sf: ['storyboard', 'styleframes']
+    };
+
+    const fbClientToken = (() => {
+      try {
+        let tk = localStorage.getItem('cits_fb_client_token');
+        if (!tk) {
+          tk = 'fb_cli_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+          localStorage.setItem('cits_fb_client_token', tk);
+        }
+        return tk;
+      } catch(e) {
+        return 'fb_cli_anon';
+      }
+    })();
+
+    let isFeedbackPinMode = false;
+    let feedbackItemsCache = [];
+    let feedbackSyncUnsub = null;
+    let activeFeedbackId = null;
+    let currentFbFilter = 'all';
+    let fbRenderRaf = null;
+
+    const fbPopoverEl = document.querySelector('#fbPopover');
+    const fbDrawerEl = document.querySelector('#fbDrawer');
+    const fbDrawerListEl = document.querySelector('#fbDrawerList');
+    const fbTotalCountBadge = document.querySelector('#fbTotalCountBadge');
+
+    function setFeedbackPinMode(enabled) {
+      isFeedbackPinMode = !!enabled;
+      document.body.classList.toggle('is-memo-mode', isFeedbackPinMode);
+      const btn = document.querySelector('#fbToggleModeBtn');
+      if (btn) {
+        btn.innerHTML = isFeedbackPinMode ? '<span>✕ 메모 모드 종료</span>' : '<span>💬 메모 남기기</span>';
+      }
+    }
+
+    function clearFeedbackSync() {
+      if (typeof feedbackSyncUnsub === 'function') {
+        try { feedbackSyncUnsub(); } catch(e) {}
+      }
+      feedbackSyncUnsub = null;
+      feedbackItemsCache = [];
+      closeFeedbackPopover();
+      renderFeedbackDrawer();
+      scheduleRenderFeedbackPins();
+    }
+
+    function initFeedbackSync(projectId) {
+      clearFeedbackSync();
+      if (!db || !projectId) return;
+      feedbackSyncUnsub = db.collection('sb_feedbacks').doc(projectId).collection('items')
+        .orderBy('createdAt', 'asc')
+        .onSnapshot((snap) => {
+          if (currentProjectId !== projectId) return;
+          feedbackItemsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderFeedbackDrawer();
+          scheduleRenderFeedbackPins();
+        }, (err) => {
+          console.warn('Feedback sync warn:', err);
+        });
+    }
+
+    function getScopedFeedbackItems() {
+      const allowed = ALLOWED_VIEWS_BY_SCOPE[shareScopeParam] || ALLOWED_VIEWS_BY_SCOPE.all;
+      return feedbackItemsCache.filter(item => allowed.includes(item.view));
+    }
+
+    function formatFbTime(ts) {
+      try {
+        const d = ts?.toDate ? ts.toDate() : (typeof ts === 'number' ? new Date(ts) : null);
+        if (!d || isNaN(d.getTime())) return '방금 전';
+        const diffMin = Math.floor((Date.now() - d.getTime()) / 60000);
+        if (diffMin < 1) return '방금 전';
+        if (diffMin < 60) return `${diffMin}분 전`;
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${mm}.${dd} ${hh}:${mi}`;
+      } catch(e) {
+        return '방금 전';
+      }
+    }
+
+    function getAnchorForFeedbackItem(item) {
+      if (!item) return null;
+      if (item.view === 'presentation') {
+        const idx = parseInt(String(item.targetId || '').replace('slide_', ''), 10);
+        let slideEl = null;
+        if (String(item.targetId || '').startsWith('slideRevision_')) {
+          slideEl = document.querySelector(`#${item.targetId}`);
+        } else if (!isNaN(idx)) {
+          slideEl = document.querySelectorAll('.slide-item')[idx] || null;
+        }
+        return slideEl?.classList.contains('active') ? slideEl.querySelector('.slide-canvas') : null;
+      }
+      if (item.view === 'storyboard') {
+        const idx = parseInt(String(item.targetId || '').replace('scene_', ''), 10);
+        const scenes = document.querySelectorAll('#board .scene');
+        const sceneEl = !isNaN(idx) ? scenes[idx] : null;
+        if (!sceneEl) return null;
+        if (item.subTarget === 'image') return sceneEl.querySelector('.image-zone');
+        if (item.subTarget === 'motion') return sceneEl.querySelector('.motion')?.closest('.cell') || sceneEl.querySelector('.motion');
+        if (item.subTarget === 'narration') return sceneEl.querySelector('.narration')?.closest('.cell') || sceneEl.querySelector('.narration');
+        return sceneEl;
+      }
+      if (item.view === 'styleframes') {
+        const sfMode = document.body.getAttribute('data-sf-mode') || 'slide';
+        if (sfMode === 'cards') {
+          const idx = styleframes.findIndex(s => s.id === item.targetId);
+          const card = idx >= 0 ? document.querySelector(`#sfCardsGrid .sf-card-item[data-index="${idx}"]`) : null;
+          if (!card) return null;
+          return item.subTarget === 'sf-info' ? card.querySelector('.sf-card-body') : (card.querySelector('.sf-card-img-zone') || card);
+        } else {
+          const activeSf = styleframes[currentStyleframe];
+          if (!activeSf || activeSf.id !== item.targetId) return null;
+          return item.subTarget === 'sf-info' ? document.querySelector('.sf-info-pane') : document.querySelector('#sfImageZone');
+        }
+      }
+      return null;
+    }
+
+    function resolveFeedbackClickTarget(rawTarget) {
+      const view = document.body.getAttribute('data-view');
+      if (view === 'presentation') {
+        const slideItem = rawTarget.closest('.slide-item.active');
+        const canvas = rawTarget.closest('.slide-canvas');
+        if (!slideItem || !canvas) return null;
+        const allSlides = [...document.querySelectorAll('.slide-item')];
+        const sIdx = allSlides.indexOf(slideItem);
+        const targetId = slideItem.id && slideItem.id.startsWith('slideRevision_') ? slideItem.id : `slide_${sIdx}`;
+        return { view: 'presentation', targetType: 'slide', targetId, subTarget: 'canvas', anchorEl: canvas };
+      }
+      if (view === 'storyboard') {
+        const sceneEl = rawTarget.closest('#board .scene');
+        if (!sceneEl) return null;
+        const scenes = [...document.querySelectorAll('#board .scene')];
+        const idx = scenes.indexOf(sceneEl);
+        const targetId = `scene_${String(idx).padStart(2, '0')}`;
+        const imgZone = rawTarget.closest('.image-zone');
+        if (imgZone) return { view: 'storyboard', targetType: 'scene', targetId, subTarget: 'image', anchorEl: imgZone };
+        const motionEl = rawTarget.closest('.motion');
+        if (motionEl) {
+          const cell = motionEl.closest('.cell') || motionEl;
+          return { view: 'storyboard', targetType: 'scene', targetId, subTarget: 'motion', anchorEl: cell };
+        }
+        const narrEl = rawTarget.closest('.narration');
+        if (narrEl) {
+          const cell = narrEl.closest('.cell') || narrEl;
+          return { view: 'storyboard', targetType: 'scene', targetId, subTarget: 'narration', anchorEl: cell };
+        }
+        return null;
+      }
+      if (view === 'styleframes') {
+        const sfMode = document.body.getAttribute('data-sf-mode') || 'slide';
+        if (sfMode === 'cards') {
+          const card = rawTarget.closest('#sfCardsGrid .sf-card-item');
+          if (!card) return null;
+          const idx = parseInt(card.dataset.index, 10);
+          const sf = styleframes[idx];
+          if (!sf) return null;
+          const imgZone = rawTarget.closest('.sf-card-img-zone');
+          if (imgZone) return { view: 'styleframes', targetType: 'styleframe', targetId: sf.id, subTarget: 'sf-image', anchorEl: imgZone };
+          const bodyZone = rawTarget.closest('.sf-card-body');
+          if (bodyZone) return { view: 'styleframes', targetType: 'styleframe', targetId: sf.id, subTarget: 'sf-info', anchorEl: bodyZone };
+          return null;
+        } else {
+          const activeSf = styleframes[currentStyleframe];
+          if (!activeSf) return null;
+          const imgZone = rawTarget.closest('#sfImageZone');
+          if (imgZone) return { view: 'styleframes', targetType: 'styleframe', targetId: activeSf.id, subTarget: 'sf-image', anchorEl: imgZone };
+          const infoZone = rawTarget.closest('.sf-info-pane');
+          if (infoZone) return { view: 'styleframes', targetType: 'styleframe', targetId: activeSf.id, subTarget: 'sf-info', anchorEl: infoZone };
+          return null;
+        }
+      }
+      return null;
+    }
+
+    function scheduleRenderFeedbackPins() {
+      if (fbRenderRaf) cancelAnimationFrame(fbRenderRaf);
+      fbRenderRaf = requestAnimationFrame(() => {
+        fbRenderRaf = null;
+        renderFeedbackPinsNow();
+      });
+    }
+
+    function renderFeedbackPinsNow() {
+      document.querySelectorAll('.fb-pin-layer').forEach(layer => layer.remove());
+      const currentView = document.body.getAttribute('data-view');
+      if (!currentView || currentView === 'dashboard') return;
+
+      const items = getScopedFeedbackItems();
+      const layerMap = new Map();
+
+      items.forEach((item, globalIdx) => {
+        if (item.view !== currentView) return;
+        const anchorEl = getAnchorForFeedbackItem(item);
+        if (!anchorEl) return;
+
+        anchorEl.classList.add('fb-anchor-host');
+        let layer = layerMap.get(anchorEl);
+        if (!layer) {
+          layer = document.createElement('div');
+          layer.className = 'fb-pin-layer';
+          anchorEl.appendChild(layer);
+          layerMap.set(anchorEl, layer);
+        }
+
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = 'fb-pin' +
+          (item.status === 'resolved' ? ' resolved' : '') +
+          (activeFeedbackId === item.id ? ' active' : '');
+        pin.style.left = `${Math.max(4, Math.min(96, Number(item.xPct) || 50))}%`;
+        pin.style.top = `${Math.max(4, Math.min(96, Number(item.yPct) || 50))}%`;
+        pin.textContent = item.status === 'resolved' ? '✓' : String(globalIdx + 1);
+        pin.title = `${item.author || '익명'}: ${item.text || ''}`;
+        pin.dataset.fbId = item.id;
+        pin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openFeedbackPopoverForItem(item, pin);
+        });
+        layer.appendChild(pin);
+      });
+    }
+
+    function positionPopoverNearPoint(clientX, clientY) {
+      if (!fbPopoverEl) return;
+      fbPopoverEl.classList.add('open');
+      const popW = 296;
+      const popH = fbPopoverEl.offsetHeight || 220;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let left = clientX + 14;
+      let top = clientY + 14;
+      if (left + popW > vw - 12) left = Math.max(12, clientX - popW - 14);
+      if (top + popH > vh - 12) top = Math.max(12, vh - popH - 12);
+      fbPopoverEl.style.left = `${left}px`;
+      fbPopoverEl.style.top = `${top}px`;
+    }
+
+    function closeFeedbackPopover() {
+      activeFeedbackId = null;
+      if (fbPopoverEl) {
+        fbPopoverEl.classList.remove('open');
+        fbPopoverEl.innerHTML = '';
+      }
+      scheduleRenderFeedbackPins();
+    }
+
+    function openNewFeedbackPopover(ctx, clientX, clientY) {
+      if (!fbPopoverEl) return;
+      activeFeedbackId = null;
+      const savedAuthor = (() => { try { return localStorage.getItem('cits_fb_author') || ''; } catch(e) { return ''; } })();
+
+      fbPopoverEl.innerHTML = `
+        <div class="fb-pop-head">
+          <input type="text" class="fb-pop-author-input" id="fbAuthorInput" placeholder="작성자 이름 (예: 김팀장)" maxlength="20" value="${escapeHtml(savedAuthor)}" />
+          <button type="button" class="fb-pop-close" id="fbPopCloseBtn" aria-label="닫기">✕</button>
+        </div>
+        <textarea class="fb-pop-textarea" id="fbTextInput" placeholder="여기에 피드백 메모를 입력하세요... (Ctrl+Enter 저장)" maxlength="1000"></textarea>
+        <div class="fb-pop-actions">
+          <button type="button" class="fb-pop-btn" id="fbCancelBtn">취소</button>
+          <button type="button" class="fb-pop-btn primary" id="fbSaveNewBtn">메모 등록</button>
+        </div>
+      `;
+
+      positionPopoverNearPoint(clientX, clientY);
+      const authorInput = fbPopoverEl.querySelector('#fbAuthorInput');
+      const textInput = fbPopoverEl.querySelector('#fbTextInput');
+      (savedAuthor ? textInput : authorInput)?.focus();
+
+      const submitNew = async () => {
+        const author = (authorInput?.value || '').trim() || '검토자';
+        const text = (textInput?.value || '').trim();
+        if (!text) {
+          toast('메모 내용을 입력해 주세요.');
+          textInput?.focus();
+          return;
+        }
+        try { localStorage.setItem('cits_fb_author', author); } catch(e) {}
+
+        const newId = 'fb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        const docData = {
+          id: newId,
+          projectId: currentProjectId,
+          view: ctx.view,
+          targetType: ctx.targetType,
+          targetId: ctx.targetId,
+          subTarget: ctx.subTarget,
+          xPct: ctx.xPct,
+          yPct: ctx.yPct,
+          author,
+          authorToken: fbClientToken,
+          text,
+          status: 'open',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        closeFeedbackPopover();
+        setFeedbackPinMode(false);
+        if (db && currentProjectId) {
+          try {
+            await db.collection('sb_feedbacks').doc(currentProjectId).collection('items').doc(newId).set(docData);
+            toast('💬 피드백 메모가 등록되었습니다.');
+          } catch(err) {
+            console.error('Feedback save error:', err);
+            toast('메모 저장 중 오류가 발생했습니다.');
+          }
+        }
+      };
+
+      fbPopoverEl.querySelector('#fbPopCloseBtn')?.addEventListener('click', closeFeedbackPopover);
+      fbPopoverEl.querySelector('#fbCancelBtn')?.addEventListener('click', closeFeedbackPopover);
+      fbPopoverEl.querySelector('#fbSaveNewBtn')?.addEventListener('click', submitNew);
+      textInput?.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          submitNew();
+        }
+      });
+    }
+
+    function openFeedbackPopoverForItem(item, anchorPinEl) {
+      if (!fbPopoverEl || !item) return;
+      activeFeedbackId = item.id;
+      scheduleRenderFeedbackPins();
+
+      const canManage = !isViewerMode || (item.authorToken && item.authorToken === fbClientToken);
+      const isResolved = item.status === 'resolved';
+
+      fbPopoverEl.innerHTML = `
+        <div class="fb-pop-head">
+          <span class="fb-pop-author-label">${escapeHtml(item.author || '검토자')}</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="fb-pop-time">${escapeHtml(formatFbTime(item.createdAt))}</span>
+            <button type="button" class="fb-pop-close" id="fbPopCloseBtn" aria-label="닫기">✕</button>
+          </div>
+        </div>
+        <div class="fb-pop-read-text" id="fbReadText"></div>
+        <div class="fb-pop-actions">
+          <div style="display:flex; gap:6px;">
+            ${!isViewerMode ? `<button type="button" class="fb-pop-btn resolve" id="fbResolveBtn">${isResolved ? '다시 열기' : '✓ 해결 완료'}</button>` : ''}
+            ${canManage ? `<button type="button" class="fb-pop-btn danger" id="fbDeleteBtn">삭제</button>` : ''}
+          </div>
+          ${canManage ? `<button type="button" class="fb-pop-btn" id="fbEditBtn">수정</button>` : ''}
+        </div>
+      `;
+      fbPopoverEl.querySelector('#fbReadText').textContent = item.text || '';
+
+      const rect = anchorPinEl ? anchorPinEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2 };
+      positionPopoverNearPoint(rect.left + 12, rect.top + 12);
+
+      fbPopoverEl.querySelector('#fbPopCloseBtn')?.addEventListener('click', closeFeedbackPopover);
+      fbPopoverEl.querySelector('#fbResolveBtn')?.addEventListener('click', async () => {
+        if (!db || !currentProjectId) return;
+        const nextStatus = isResolved ? 'open' : 'resolved';
+        closeFeedbackPopover();
+        await db.collection('sb_feedbacks').doc(currentProjectId).collection('items').doc(item.id).set({
+          status: nextStatus,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      });
+      fbPopoverEl.querySelector('#fbDeleteBtn')?.addEventListener('click', async () => {
+        if (!db || !currentProjectId) return;
+        if (!confirm('이 메모를 삭제하시겠습니까?')) return;
+        closeFeedbackPopover();
+        await db.collection('sb_feedbacks').doc(currentProjectId).collection('items').doc(item.id).delete();
+        toast('메모가 삭제되었습니다.');
+      });
+      fbPopoverEl.querySelector('#fbEditBtn')?.addEventListener('click', () => {
+        const readBox = fbPopoverEl.querySelector('#fbReadText');
+        if (!readBox) return;
+        readBox.outerHTML = `<textarea class="fb-pop-textarea" id="fbEditInput" maxlength="1000"></textarea>`;
+        const editInput = fbPopoverEl.querySelector('#fbEditInput');
+        editInput.value = item.text || '';
+        editInput.focus();
+        const actions = fbPopoverEl.querySelector('.fb-pop-actions');
+        actions.innerHTML = `
+          <button type="button" class="fb-pop-btn" id="fbEditCancelBtn">취소</button>
+          <button type="button" class="fb-pop-btn primary" id="fbEditSaveBtn">저장</button>
+        `;
+        actions.querySelector('#fbEditCancelBtn')?.addEventListener('click', () => openFeedbackPopoverForItem(item, anchorPinEl));
+        actions.querySelector('#fbEditSaveBtn')?.addEventListener('click', async () => {
+          const newText = (editInput.value || '').trim();
+          if (!newText) return;
+          closeFeedbackPopover();
+          await db.collection('sb_feedbacks').doc(currentProjectId).collection('items').doc(item.id).set({
+            text: newText,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+          toast('메모가 수정되었습니다.');
+        });
+      });
+    }
+
+    function getFeedbackLocationLabel(item) {
+      if (item.view === 'presentation') {
+        if (String(item.targetId || '').startsWith('slideRevision_')) {
+          return `수정본 ${item.targetId.replace('slideRevision_', 'v.0.')}`;
+        }
+        const idx = parseInt(String(item.targetId || '').replace('slide_', ''), 10);
+        return `슬라이드 ${isNaN(idx) ? 1 : idx + 1}`;
+      }
+      if (item.view === 'storyboard') {
+        const idx = parseInt(String(item.targetId || '').replace('scene_', ''), 10);
+        return `스토리보드 #${String((isNaN(idx) ? 0 : idx) + 1).padStart(2, '0')}`;
+      }
+      if (item.view === 'styleframes') {
+        const idx = styleframes.findIndex(s => s.id === item.targetId);
+        return `스타일프레임 #${String((idx >= 0 ? idx : 0) + 1).padStart(2, '0')}`;
+      }
+      return '메모';
+    }
+
+    function renderFeedbackDrawer() {
+      const items = getScopedFeedbackItems();
+      if (fbTotalCountBadge) fbTotalCountBadge.textContent = String(items.length);
+      if (!fbDrawerListEl) return;
+
+      const filtered = items.filter(it => {
+        if (currentFbFilter === 'open') return it.status !== 'resolved';
+        if (currentFbFilter === 'resolved') return it.status === 'resolved';
+        return true;
+      });
+
+      if (!filtered.length) {
+        fbDrawerListEl.innerHTML = `<div style="padding:36px 12px; text-align:center; color:#94a3b8; font-size:13px;">등록된 피드백 메모가 없습니다.</div>`;
+        return;
+      }
+
+      fbDrawerListEl.innerHTML = filtered.map((it) => {
+        const globalNum = items.indexOf(it) + 1;
+        const locLabel = getFeedbackLocationLabel(it);
+        const isRes = it.status === 'resolved';
+        return `
+          <button type="button" class="fb-drawer-item ${isRes ? 'resolved' : ''}" data-fb-jump="${escapeHtml(it.id)}">
+            <div class="fb-drawer-item-top">
+              <span class="fb-drawer-item-loc">${isRes ? '✓ 해결됨' : `#${globalNum}`} · ${escapeHtml(locLabel)}</span>
+              <span class="fb-pop-time">${escapeHtml(formatFbTime(it.createdAt))}</span>
+            </div>
+            <div class="fb-drawer-item-meta">${escapeHtml(it.author || '검토자')}</div>
+            <div class="fb-drawer-item-text">${escapeHtml(it.text || '')}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToFeedbackItem(item) {
+      if (!item) return;
+      if (item.view === 'presentation') {
+        let idx = parseInt(String(item.targetId || '').replace('slide_', ''), 10);
+        if (String(item.targetId || '').startsWith('slideRevision_')) {
+          refreshSlideReferences();
+          const revEl = document.querySelector(`#${item.targetId}`);
+          idx = revEl ? slideItems.indexOf(revEl) : 0;
+        }
+        showPresentation(isNaN(idx) ? 0 : idx);
+      } else if (item.view === 'storyboard') {
+        showStoryboard();
+        const idx = parseInt(String(item.targetId || '').replace('scene_', ''), 10);
+        const sceneEl = !isNaN(idx) ? document.querySelectorAll('#board .scene')[idx] : null;
+        sceneEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (item.view === 'styleframes') {
+        const idx = styleframes.findIndex(s => s.id === item.targetId);
+        showStyleframes(idx >= 0 ? idx : 0);
+      }
+      setTimeout(() => {
+        renderFeedbackPinsNow();
+        const pinEl = document.querySelector(`.fb-pin[data-fb-id="${item.id}"]`);
+        openFeedbackPopoverForItem(item, pinEl);
+      }, 120);
+    }
+
+    // Feedback Event Bindings
+    document.querySelector('#fbToggleModeBtn')?.addEventListener('click', () => {
+      setFeedbackPinMode(!isFeedbackPinMode);
+    });
+    document.querySelector('#fbBannerCloseBtn')?.addEventListener('click', () => {
+      setFeedbackPinMode(false);
+    });
+    document.querySelector('#fbToggleDrawerBtn')?.addEventListener('click', () => {
+      fbDrawerEl?.classList.toggle('open');
+    });
+    document.querySelector('#fbDrawerCloseBtn')?.addEventListener('click', () => {
+      fbDrawerEl?.classList.remove('open');
+    });
+    document.querySelectorAll('[data-fb-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFbFilter = btn.dataset.fbFilter || 'all';
+        document.querySelectorAll('[data-fb-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        renderFeedbackDrawer();
+      });
+    });
+    fbDrawerListEl?.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-fb-jump]');
+      if (!card) return;
+      const item = feedbackItemsCache.find(it => it.id === card.dataset.fbJump);
+      if (item) jumpToFeedbackItem(item);
+    });
+
+    // Capture click in Memo Mode before lightbox/edit handlers
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#fbPopover, #fbFloatingBar, #fbModeBanner, #fbDrawer, .fb-pin')) return;
+      if (fbPopoverEl?.classList.contains('open')) {
+        closeFeedbackPopover();
+      }
+      if (!isFeedbackPinMode) return;
+
+      const resolved = resolveFeedbackClickTarget(e.target);
+      if (!resolved || !resolved.anchorEl) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const rect = resolved.anchorEl.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const xPct = Number((((e.clientX - rect.left) / rect.width) * 100).toFixed(2));
+      const yPct = Number((((e.clientY - rect.top) / rect.height) * 100).toFixed(2));
+
+      openNewFeedbackPopover({ ...resolved, xPct, yPct }, e.clientX, e.clientY);
+    }, true);
+
+    // Keyboard shortcuts for Memo Mode
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (fbPopoverEl?.classList.contains('open')) closeFeedbackPopover();
+        else if (isFeedbackPinMode) setFeedbackPinMode(false);
+        return;
+      }
+      if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const activeEl = document.activeElement;
+        if (activeEl?.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl?.tagName)) return;
+        if (document.body.getAttribute('data-view') === 'dashboard') return;
+        e.preventDefault();
+        setFeedbackPinMode(!isFeedbackPinMode);
+      }
+    });
+
+    // Keep pins synced across view/slide/frame changes
+    ['#prevSlide', '#nextSlide', '#sidebarSlideList', '#sidebarStoryboardItem', '#sidebarStyleframeItem',
+     '#sbViewTableBtn', '#sbViewCardBtn', '#sfViewSlideBtn', '#sfViewCardBtn', '#sfPrevBtn', '#sfNextBtn',
+     '#tmplStagesBtn', '#tmplCirclesBtn'].forEach(sel => {
+      document.querySelector(sel)?.addEventListener('click', () => {
+        setTimeout(scheduleRenderFeedbackPins, 60);
+      });
+    });
+    window.addEventListener('resize', scheduleRenderFeedbackPins);
+    if (projectParam && typeof initFeedbackSync === 'function') {
+      initFeedbackSync(projectParam);
+    }
   </script>
 </body>
 </html>
