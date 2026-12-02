@@ -4983,7 +4983,7 @@
         const sceneElements = [...board.querySelectorAll('.scene')];
 
         if (currentProjectId === DEFAULT_PROJECT_ID) {
-          currentMeta.title = '[전사] 강릉 모빌리티 C-ITS 영상';
+          currentMeta.title = (title && title.innerText.trim()) || '[전사] 강릉 모빌리티 C-ITS 영상';
           await db.collection('cits_storyboard_meta').doc('current').set(currentMeta);
 
           if (sceneElements.length) {
@@ -5029,7 +5029,7 @@
           // Keep sb_projects_meta in sync
           db.collection('sb_projects_meta').doc(DEFAULT_PROJECT_ID).set({
             id: DEFAULT_PROJECT_ID,
-            title: '[전사] 강릉 모빌리티 C-ITS 영상',
+            title: currentMeta.title,
             slideCount: currentMeta.slides.length || 6,
             sceneCount: sceneElements.length || 13,
             styleframeCount: styleframes ? styleframes.length : 7,
@@ -5070,10 +5070,10 @@
     function applyRemoteMeta(data) {
       if (!data) return;
       if (title && document.activeElement !== title) {
-        if (currentProjectId === DEFAULT_PROJECT_ID) {
-          syncProjectTitleUI('[전사] 강릉 모빌리티 C-ITS 영상');
-        } else if (data.title) {
+        if (data.title) {
           syncProjectTitleUI(data.title);
+        } else if (currentProjectId === DEFAULT_PROJECT_ID) {
+          syncProjectTitleUI('[전사] 강릉 모빌리티 C-ITS 영상');
         }
       }
       document.querySelectorAll('.revision-slide').forEach(s => s.remove());
@@ -5460,12 +5460,12 @@
         console.warn('sb_projects_meta load warning:', err);
       }
 
-      // Ensure DEFAULT_PROJECT_ID always exists and has authentic C-ITS title & stats
+      // Ensure DEFAULT_PROJECT_ID always exists and has valid stats (preserve user-renamed title)
       const defaultProj = projects.find(p => p.id === DEFAULT_PROJECT_ID);
       if (defaultProj) {
-        defaultProj.title = '[전사] 강릉 모빌리티 C-ITS 영상';
-        defaultProj.slideCount = 6;
-        defaultProj.sceneCount = 13;
+        if (!defaultProj.title) defaultProj.title = '[전사] 강릉 모빌리티 C-ITS 영상';
+        defaultProj.slideCount = defaultProj.slideCount || 6;
+        defaultProj.sceneCount = defaultProj.sceneCount || 13;
         defaultProj.styleframeCount = defaultProj.styleframeCount || 7;
       } else {
         const defaultDoc = {
@@ -5584,9 +5584,11 @@
       try {
         if (projectId === DEFAULT_PROJECT_ID) {
           // 1. Default project (cits_mobility)
+          let localTitle = '';
           try {
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-            if (saved?.scenes && saved.title && saved.title.includes('C-ITS')) {
+            if (saved?.scenes) {
+              localTitle = saved.title || '';
               loadData(saved);
             } else {
               loadData({ scenes: initialScenes });
@@ -5594,12 +5596,12 @@
           } catch(e) {
             loadData({ scenes: initialScenes });
           }
-          syncProjectTitleUI('[전사] 강릉 모빌리티 C-ITS 영상');
+          syncProjectTitleUI(localTitle || '[전사] 강릉 모빌리티 C-ITS 영상');
           if (db) {
             const metaDoc = await db.collection('cits_storyboard_meta').doc('current').get();
             if (metaDoc.exists) {
               const rData = metaDoc.data();
-              rData.title = '[전사] 강릉 모빌리티 C-ITS 영상';
+              if (!rData.title) rData.title = '[전사] 강릉 모빌리티 C-ITS 영상';
               applyRemoteMeta(rData);
             }
             const scenesSnap = await db.collection('cits_storyboard_scenes').orderBy('order').get();
@@ -5986,7 +5988,14 @@
 
         // Keep localStorage cache synchronized as well
         try {
-          if (projectId !== DEFAULT_PROJECT_ID) {
+          if (projectId === DEFAULT_PROJECT_ID) {
+            const defRaw = localStorage.getItem(STORAGE_KEY);
+            if (defRaw) {
+              const defObj = JSON.parse(defRaw);
+              defObj.title = cleanTitle;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(defObj));
+            }
+          } else {
             const localKey = `cits_proj_${projectId}`;
             const localRaw = localStorage.getItem(localKey);
             if (localRaw) {
@@ -8856,12 +8865,7 @@
 
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && saved.title && !saved.title.includes('C-ITS')) {
-          localStorage.removeItem(STORAGE_KEY);
-          loadData({ scenes: initialScenes });
-        } else {
-          loadData(saved?.scenes ? saved : { scenes: initialScenes });
-        }
+        loadData(saved?.scenes ? saved : { scenes: initialScenes });
       } catch { loadData({ scenes: initialScenes }); }
       enforceSlideHeaders();
     }
