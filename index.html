@@ -3421,6 +3421,16 @@
       padding: 0;
       font-family: inherit;
       z-index: 2;
+      touch-action: none;
+    }
+    .fb-pin.draggable {
+      cursor: grab;
+    }
+    .fb-pin.dragging {
+      cursor: grabbing !important;
+      transform: translate(-50%, -50%) scale(1.22) !important;
+      transition: none !important;
+      z-index: 10;
     }
     .fb-pin:hover {
       transform: translate(-50%, -50%) scale(1.14);
@@ -3591,6 +3601,7 @@
     .fb-pop-textarea {
       width: 100%;
       min-height: 76px;
+      max-height: 320px;
       padding: 9px 10px;
       border-radius: 8px;
       border: 1px solid #e2e8f0;
@@ -3598,7 +3609,8 @@
       line-height: 1.5;
       color: #0f172a;
       font-family: inherit;
-      resize: vertical;
+      resize: none;
+      overflow-y: hidden;
       box-sizing: border-box;
     }
     .fb-pop-textarea:focus {
@@ -9962,18 +9974,90 @@
           layerMap.set(anchorEl, layer);
         }
 
+        const canMove = !isViewerMode || (item.authorToken && item.authorToken === fbClientToken);
         const pin = document.createElement('button');
         pin.type = 'button';
         pin.className = 'fb-pin' +
+          (canMove ? ' draggable' : '') +
           (item.status === 'resolved' ? ' resolved' : '') +
           (activeFeedbackId === item.id ? ' active' : '');
-        pin.style.left = `${Math.max(4, Math.min(96, Number(item.xPct) || 50))}%`;
-        pin.style.top = `${Math.max(4, Math.min(96, Number(item.yPct) || 50))}%`;
+        pin.style.left = `${Math.max(2, Math.min(98, Number(item.xPct) || 50))}%`;
+        pin.style.top = `${Math.max(2, Math.min(98, Number(item.yPct) || 50))}%`;
         pin.textContent = item.status === 'resolved' ? '✓' : String(globalIdx + 1);
-        pin.title = `${item.author || '익명'}: ${item.text || ''}`;
+        pin.title = canMove
+          ? `${item.author || '익명'}: ${item.text || ''} (드래그하여 위치 이동)`
+          : `${item.author || '익명'}: ${item.text || ''}`;
         pin.dataset.fbId = item.id;
+
+        let dragMoved = false;
+        if (canMove) {
+          pin.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            e.stopPropagation();
+            const startX = e.clientX;
+            const startY = e.clientY;
+            let moved = false;
+            let latestXPct = Number(item.xPct) || 50;
+            let latestYPct = Number(item.yPct) || 50;
+
+            try { pin.setPointerCapture(e.pointerId); } catch(err) {}
+
+            const onMove = (ev) => {
+              const dx = ev.clientX - startX;
+              const dy = ev.clientY - startY;
+              if (!moved && Math.hypot(dx, dy) > 4) {
+                moved = true;
+                dragMoved = true;
+                pin.classList.add('dragging');
+                if (fbPopoverEl?.classList.contains('open')) {
+                  fbPopoverEl.classList.remove('open');
+                }
+              }
+              if (moved) {
+                const rect = anchorEl.getBoundingClientRect();
+                if (rect.width > 0 && rect.height > 0) {
+                  latestXPct = Number(Math.max(2, Math.min(98, ((ev.clientX - rect.left) / rect.width) * 100)).toFixed(2));
+                  latestYPct = Number(Math.max(2, Math.min(98, ((ev.clientY - rect.top) / rect.height) * 100)).toFixed(2));
+                  pin.style.left = `${latestXPct}%`;
+                  pin.style.top = `${latestYPct}%`;
+                }
+              }
+            };
+
+            const onUp = async (ev) => {
+              pin.removeEventListener('pointermove', onMove);
+              pin.removeEventListener('pointerup', onUp);
+              pin.removeEventListener('pointercancel', onUp);
+              pin.classList.remove('dragging');
+              try { pin.releasePointerCapture(ev.pointerId); } catch(err) {}
+
+              if (moved) {
+                item.xPct = latestXPct;
+                item.yPct = latestYPct;
+                setTimeout(() => { dragMoved = false; }, 60);
+                if (db && currentProjectId) {
+                  try {
+                    await db.collection('sb_feedbacks').doc(currentProjectId).collection('items').doc(item.id).set({
+                      xPct: latestXPct,
+                      yPct: latestYPct,
+                      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                  } catch(err) {
+                    console.warn('Pin move save error:', err);
+                  }
+                }
+              }
+            };
+
+            pin.addEventListener('pointermove', onMove);
+            pin.addEventListener('pointerup', onUp);
+            pin.addEventListener('pointercancel', onUp);
+          });
+        }
+
         pin.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (dragMoved) return;
           openFeedbackPopoverForItem(item, pin);
         });
         layer.appendChild(pin);
@@ -10004,6 +10088,25 @@
       scheduleRenderFeedbackPins();
     }
 
+    function autoResizeFbTextarea(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      const nextH = Math.max(76, el.scrollHeight);
+      if (nextH >= 320) {
+        el.style.height = '320px';
+        el.style.overflowY = 'auto';
+      } else {
+        el.style.height = `${nextH}px`;
+        el.style.overflowY = 'hidden';
+      }
+      if (fbPopoverEl?.classList.contains('open')) {
+        const rect = fbPopoverEl.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 12) {
+          fbPopoverEl.style.top = `${Math.max(12, window.innerHeight - rect.height - 12)}px`;
+        }
+      }
+    }
+
     function openNewFeedbackPopover(ctx, clientX, clientY) {
       if (!fbPopoverEl) return;
       activeFeedbackId = null;
@@ -10024,6 +10127,8 @@
       positionPopoverNearPoint(clientX, clientY);
       const authorInput = fbPopoverEl.querySelector('#fbAuthorInput');
       const textInput = fbPopoverEl.querySelector('#fbTextInput');
+      autoResizeFbTextarea(textInput);
+      textInput?.addEventListener('input', () => autoResizeFbTextarea(textInput));
       (savedAuthor ? textInput : authorInput)?.focus();
 
       const submitNew = async () => {
@@ -10131,6 +10236,8 @@
         readBox.outerHTML = `<textarea class="fb-pop-textarea" id="fbEditInput" maxlength="1000"></textarea>`;
         const editInput = fbPopoverEl.querySelector('#fbEditInput');
         editInput.value = item.text || '';
+        autoResizeFbTextarea(editInput);
+        editInput.addEventListener('input', () => autoResizeFbTextarea(editInput));
         editInput.focus();
         const actions = fbPopoverEl.querySelector('.fb-pop-actions');
         actions.innerHTML = `
