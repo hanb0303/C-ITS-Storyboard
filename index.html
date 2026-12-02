@@ -5320,7 +5320,9 @@
         if (doc.metadata.hasPendingWrites || isSavingToFirestore) return;
         const pdata = doc.data();
         if (!pdata) return;
-        const meta = pdata.meta || { title: pdata.title, slides: pdata.slides, revisionNums: pdata.revisionNums };
+        const meta = pdata.meta
+          ? { ...pdata.meta, title: pdata.title || pdata.meta.title }
+          : { title: pdata.title, slides: pdata.slides, revisionNums: pdata.revisionNums };
         isApplyingRemoteUpdate = true;
         try {
           applyRemoteMeta(meta);
@@ -5623,7 +5625,10 @@
             let pdata = null;
             if (projDoc.exists) {
               pdata = projDoc.data();
-              applyRemoteMeta(pdata.meta || pdata);
+              const resolvedMeta = pdata.meta
+                ? { ...pdata.meta, title: pdata.title || pdata.meta.title }
+                : pdata;
+              applyRemoteMeta(resolvedMeta);
             }
 
             // Load scenes from subcollection
@@ -5938,11 +5943,27 @@
           } else {
             await db.collection('projects_data').doc(projectId).set({
               title: cleanTitle,
-              'meta.title': cleanTitle,
+              meta: { title: cleanTitle },
               updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
           }
         }
+
+        // Keep localStorage cache synchronized as well
+        try {
+          if (projectId !== DEFAULT_PROJECT_ID) {
+            const localKey = `cits_proj_${projectId}`;
+            const localRaw = localStorage.getItem(localKey);
+            if (localRaw) {
+              const localObj = JSON.parse(localRaw);
+              localObj.title = cleanTitle;
+              if (localObj.meta && typeof localObj.meta === 'object') {
+                localObj.meta.title = cleanTitle;
+              }
+              localStorage.setItem(localKey, JSON.stringify(localObj));
+            }
+          }
+        } catch (e) {}
 
         if (currentProjectId === projectId) {
           syncProjectTitleUI(cleanTitle);
