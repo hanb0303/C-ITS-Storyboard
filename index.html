@@ -10367,21 +10367,6 @@
     initStudioEventListeners();
 
     applyShareScope();
-    if (projectParam) {
-      let initialView = 'presentation';
-      if (shareScopeParam === 'storyboard' || shareScopeParam === 'sb_sf') {
-        initialView = 'storyboard';
-      } else if (shareScopeParam === 'styleframes') {
-        initialView = 'styleframes';
-      }
-      openProject(projectParam, initialView);
-    } else {
-      // Bare URL: open Storyboard Studio Dashboard
-      showDashboard();
-    }
-
-    initFirestoreSync();
-    initStyleframeFirestoreSync();
 
     // ========================================================
     // CLICK-ANYWHERE FEEDBACK MEMO SYSTEM (Zero-Drift & Isolated)
@@ -11111,9 +11096,20 @@
       });
     });
     window.addEventListener('resize', scheduleRenderFeedbackPins);
-    if (projectParam && typeof initFeedbackSync === 'function') {
-      initFeedbackSync(projectParam);
+    if (projectParam) {
+      let initialView = 'presentation';
+      if (shareScopeParam === 'storyboard' || shareScopeParam === 'sb_sf') {
+        initialView = 'storyboard';
+      } else if (shareScopeParam === 'styleframes') {
+        initialView = 'styleframes';
+      }
+      openProject(projectParam, initialView);
+    } else {
+      // Bare URL: open Storyboard Studio Dashboard
+      showDashboard();
     }
+    initFirestoreSync();
+    initStyleframeFirestoreSync();
   </script>
 </body>
 </html>
