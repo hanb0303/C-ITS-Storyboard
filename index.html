@@ -489,7 +489,7 @@
       overflow-y: scroll;
     }
     body[data-view="styleframes"][data-sf-mode="slide"] {
-      overflow-y: hidden;
+      overflow-y: scroll;
     }
     body[data-view="styleframes"][data-sf-mode="cards"] {
       overflow-y: scroll;
@@ -521,8 +521,8 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      justify-content: flex-start;
+      align-items: stretch;
     }
     body[data-view="presentation"] .app {
       height: 100%;
@@ -2375,7 +2375,7 @@
       width: 100%;
       height: 100%;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
     }
     body[data-sf-mode="slide"] .sf-cards-view {
       display: none !important;
@@ -3544,13 +3544,6 @@
       padding: 4px 9px;
       border-radius: 6px;
       letter-spacing: -0.01em;
-    }
-
-    .project-card.is-default .project-card-badge {
-      color: #3182f6;
-      background: #eff6ff;
-      border: none;
-      font-weight: 600;
     }
 
     .project-card-menu-wrap {
@@ -6850,7 +6843,7 @@
         return `
           <article class="project-card ${isDefault ? 'is-default' : ''}" data-id="${proj.id}">
             <div class="project-card-header">
-              <span class="project-card-badge">${isDefault ? '기본 템플릿' : '프로젝트'}</span>
+              <span class="project-card-badge">프로젝트</span>
               <div class="project-card-menu-wrap">
                 <button type="button" class="project-card-menu-btn" data-action="menu" title="프로젝트 메뉴" aria-label="메뉴">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
